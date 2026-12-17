@@ -5,100 +5,228 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061329">
-<title>BlueToPassword 2.0 | Password Generator</title>
+<title>BlueToPassword 3.0</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
 :root{
- --bg:#061329;--panel:#0b1d3a;--panel2:#08172f;--text:#eef6ff;
- --muted:#a9bddb;--blue:#087cff;--cyan:#13caff;--border:#174b83;
- --input:#020d20;--green:#20df79;--shadow:0 0 28px #087cff35;
+ --bg:#061329;
+ --panel:#0c1e3b;
+ --panel2:#10294d;
+ --text:#f1f7ff;
+ --muted:#a8bddb;
+ --blue:#087cff;
+ --cyan:#16caff;
+ --border:#1c4778;
+ --green:#20df79;
 }
 body.light{
- --bg:#eef5ff;--panel:#fff;--panel2:#f5f9ff;--text:#10233f;
- --muted:#526783;--blue:#075edb;--cyan:#008fc8;--border:#c5d9f2;
- --input:#f4f8ff;--shadow:0 5px 25px #174b8320;
+ --bg:#eef5ff;
+ --panel:#ffffff;
+ --panel2:#e7f0ff;
+ --text:#10233f;
+ --muted:#526783;
+ --border:#c4d8f0;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#0c2b59 0%,var(--bg) 58%);
- color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
-body.light{background:linear-gradient(135deg,#e8f3ff,#f8fbff)}
-header{border-bottom:1px solid var(--border);background:var(--panel2)}
-.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;
- justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#103366,var(--bg) 65%);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+ transition:.2s;
+}
+body.light{background:linear-gradient(135deg,#eaf3ff,#fff)}
+header{
+ background:var(--panel);
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.nav{
+ max-width:1050px;
+ margin:auto;
+ padding:13px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:22px;
+ font-weight:800;
+}
 .brand span{color:var(--cyan)}
-.logo{width:48px;height:54px;flex-shrink:0}
-.navright{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-button,select,input{font:inherit}
-button,select{border:1px solid var(--border);border-radius:10px;padding:10px 13px;
- background:var(--panel);color:var(--text);cursor:pointer}
-button:hover{border-color:var(--cyan);filter:brightness(1.12)}
-main{max-width:1000px;margin:35px auto;padding:0 16px}
-.hero{text-align:center;margin-bottom:26px}
-.hero h1{font-size:clamp(30px,6vw,49px);margin:8px 0}
+.logo{width:43px;height:49px}
+.navright{display:flex;gap:8px;align-items:center}
+main{max-width:1000px;margin:30px auto;padding:0 15px}
+.hero{text-align:center;margin:25px 0}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:12px 0}
 .hero h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);font-size:17px;line-height:1.5}
-.tag{display:inline-block;border:1px solid var(--cyan);border-radius:30px;
- padding:7px 16px;color:var(--cyan);font-weight:bold}
-.workspace{background:var(--panel);border:1px solid var(--border);border-radius:20px;
- box-shadow:var(--shadow);padding:20px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{flex:1;min-width:125px;font-weight:bold}
-.tabs button.active,.primary{background:linear-gradient(110deg,#075eea,#08a9f5);
- color:white;border-color:#16baff}
-.panel{display:none}.panel.active{display:block}
-h2{font-size:21px;margin:5px 0 18px}
-h3{font-size:17px;margin:16px 0 10px}
-.options{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);margin:14px 0}
-.options label{display:flex;align-items:center;gap:7px}
-input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px}
+.hero p{color:var(--muted);font-size:16px}
+.tag{
+ display:inline-block;
+ border:1px solid var(--cyan);
+ border-radius:30px;
+ padding:7px 16px;
+ color:var(--cyan);
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;
+ margin:15px 0;
+ box-shadow:0 8px 28px #0002;
+}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{font:inherit}
+button,select{
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:11px 13px;
+ background:var(--panel2);
+ color:var(--text);
+ cursor:pointer;
+}
+button:hover{border-color:var(--cyan);filter:brightness(1.12)}
+.tabs button{flex:1;min-width:110px;font-size:13px}
+.tabs button.active,.primary{
+ background:linear-gradient(110deg,#075eea,#08aaf5);
+ color:white;
+ border-color:#16baff;
+}
+.primary{font-weight:bold}
+.secondary{background:var(--panel2)}
+.section{display:none}
+.section.active{display:block}
+h2{font-size:21px;color:var(--cyan);margin-top:5px}
+h3{font-size:16px}
+p{line-height:1.6}
+.muted{color:var(--muted);font-size:14px;line-height:1.6}
 input[type=text],input[type=password],input[type=number]{
- width:100%;padding:13px;background:var(--input);color:var(--text);
- border:1px solid var(--border);border-radius:10px;outline:none
+ width:100%;
+ padding:13px;
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:9px;
+ outline:none;
+ margin:7px 0;
 }
 input:focus{border-color:var(--cyan)}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:13px 0}
-.row>*{flex:1}
-.range{width:100%;accent-color:var(--blue)}
-.result{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.result input{flex:1;min-width:180px;font-weight:bold;letter-spacing:1px}
-.primary{font-weight:bold;border:0;padding:13px 18px}
-.full{width:100%;margin-top:12px}
-.secondary{background:var(--panel2)}
-.meter{height:11px;background:var(--input);border:1px solid var(--border);
- border-radius:20px;overflow:hidden;margin:12px 0}
-.meter div{height:100%;width:0;background:var(--green);transition:.2s}
-.status{font-weight:bold;color:var(--muted)}
-.tip{background:var(--panel2);border:1px solid var(--border);padding:14px;
- border-radius:12px;color:var(--muted);line-height:1.6;margin-top:16px}
-footer{text-align:center;color:var(--muted);padding:27px 12px;line-height:1.8}
-footer strong{color:var(--text)}
-.hidden{display:none!important}
+input[type=checkbox]{
+ accent-color:var(--blue);
+ width:17px;height:17px;
+}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.options{display:flex;gap:15px;flex-wrap:wrap;margin:14px 0;color:var(--muted)}
+.options label{display:flex;align-items:center;gap:6px}
+.result{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.result input{flex:1;min-width:180px}
+.result button{min-width:75px}
+.full{width:100%;margin:10px 0}
+.meter{
+ height:12px;
+ background:var(--bg);
+ border:1px solid var(--border);
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.meter div{height:100%;width:0;transition:.2s}
+.tip{
+ background:var(--panel2);
+ border-left:3px solid var(--cyan);
+ padding:13px;
+ border-radius:7px;
+ color:var(--muted);
+ line-height:1.6;
+ margin:12px 0;
+}
+.historyItem{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:10px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ margin:8px 0;
+ overflow-wrap:anywhere;
+}
+.historyItem span{overflow-wrap:anywhere}
+#qr{
+ background:white;
+ padding:12px;
+ width:max-content;
+ max-width:100%;
+ margin:15px auto;
+ border-radius:8px;
+}
+#qr img{max-width:100%}
+.creator{
+ text-align:center;
+ padding:20px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:var(--panel2);
+}
+.creator strong{font-size:22px;color:var(--cyan)}
+footer{
+ text-align:center;
+ padding:28px 12px;
+ color:var(--muted);
+ line-height:1.9;
+}
+footer strong{color:var(--cyan)}
 @media(max-width:600px){
- main{margin:22px auto}.workspace{padding:13px}.brand{font-size:20px}
- .result button{flex:1}.nav{justify-content:center}.hero p{font-size:15px}
+ main{margin:17px auto}
+ .card{padding:14px}
+ .brand{font-size:19px}
+ .tabs button{min-width:95px}
+ .nav{justify-content:center}
 }
 </style>
 </head>
+
 <body>
 <header>
  <div class="nav">
   <div class="brand">
-   <svg class="logo" viewBox="0 0 64 72" aria-label="BlueToPassword shield logo">
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-     <stop stop-color="#21d9ff"/><stop offset="1" stop-color="#075be9"/>
-    </linearGradient></defs>
+   <svg class="logo" viewBox="0 0 64 72" aria-label="BlueToPassword logo">
+    <defs>
+     <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#20dcff"/>
+      <stop offset="1" stop-color="#075be9"/>
+     </linearGradient>
+    </defs>
     <path d="M32 3L57 13V34Q54 54 32 68Q10 54 7 34V13Z"
-     fill="#071b39" stroke="url(#lg)" stroke-width="4"/>
-    <rect x="20" y="31" width="24" height="20" rx="4" fill="url(#lg)"/>
-    <path d="M25 31V24a7 7 0 0 1 14 0v7" fill="none" stroke="#22d7ff" stroke-width="4"/>
+     fill="#071b39" stroke="url(#logoGradient)" stroke-width="4"/>
+    <rect x="20" y="31" width="24" height="20" rx="4" fill="url(#logoGradient)"/>
+    <path d="M25 31V24a7 7 0 0 1 14 0v7"
+     fill="none" stroke="#22d7ff" stroke-width="4"/>
     <circle cx="32" cy="40" r="3" fill="#062044"/>
     <path d="M32 42v4" stroke="#062044" stroke-width="2"/>
    </svg>
    <div>BlueTo<span>Password</span></div>
   </div>
+
   <div class="navright">
-   <select id="language" aria-label="Language">
-    <option value="en">English</option><option value="gu">ગુજરાતી</option>
+   <select id="language" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="gu">ગુજરાતી</option>
    </select>
    <button id="themeBtn" type="button">☀️ / 🌙</button>
   </div>
@@ -108,158 +236,275 @@ footer strong{color:var(--text)}
 <main>
  <section class="hero">
   <div class="tag">GENERATE • CHECK • SECURE</div>
-  <h1><span>BlueTo</span>Password <span>2.0</span></h1>
-  <p id="tagline">Your password generator and strength checker</p>
+  <h1><span>BlueTo</span>Password 3.0</h1>
+  <p data-en="Your personal password security toolkit"
+     data-gu="તમારા પાસવર્ડની સુરક્ષા માટેનું સાધન">
+     Your personal password security toolkit
+  </p>
  </section>
 
- <section class="workspace">
+ <div class="card">
   <div class="tabs">
-   <button class="active" data-tab="generator" id="tabGen">⚡ Generator</button>
-   <button data-tab="checker" id="tabCheck">🛡 Strength Checker</button>
-   <button data-tab="custom" id="tabCustom">✍ Custom Password</button>
-   <button data-tab="about" id="tabAbout">ℹ About</button>
+   <button class="active" data-tab="generator">⚡ Generator</button>
+   <button data-tab="checker">🛡 Strength</button>
+   <button data-tab="custom">✍ Custom</button>
+   <button data-tab="history">📜 History</button>
+   <button data-tab="qrsection">▦ QR Code</button>
+   <button data-tab="tips">💡 Security Tips</button>
+   <button data-tab="about">ℹ About</button>
+  </div>
+ </div>
+
+ <!-- PASSWORD GENERATOR -->
+ <section class="card section active" id="generator">
+  <h2 data-en="Create a strong password" data-gu="મજબૂત પાસવર્ડ બનાવો">
+   Create a strong password
+  </h2>
+
+  <div class="options">
+   <label><input type="checkbox" id="upper" checked> A-Z</label>
+   <label><input type="checkbox" id="lower" checked> a-z</label>
+   <label><input type="checkbox" id="numbers" checked> 0-9</label>
+   <label><input type="checkbox" id="symbols" checked> !@#$</label>
   </div>
 
-  <section class="panel active" id="generator">
-   <h2 id="genTitle">Create a strong password</h2>
-   <div class="options">
-    <label><input type="checkbox" id="upper" checked> <span id="upText">Uppercase (A-Z)</span></label>
-    <label><input type="checkbox" id="lower" checked> <span id="lowText">Lowercase (a-z)</span></label>
-    <label><input type="checkbox" id="numbers" checked> <span id="numText">Numbers (0-9)</span></label>
-    <label><input type="checkbox" id="symbols" checked> <span id="symText">Symbols (!@#)</span></label>
-   </div>
-   <div class="row">
-    <label for="length" id="lengthText">Password length: <strong id="lengthValue">16</strong></label>
-    <input class="range" type="range" id="length" min="8" max="64" value="16">
-   </div>
-   <button class="primary full" id="generateBtn">⚡ Generate Password</button>
-   <h3 id="yourPass">Your password</h3>
-   <div class="result">
-    <input type="text" id="generated" readonly placeholder="Your password appears here">
-    <button class="primary" id="copyGenerated">Copy</button>
-   </div>
-   <div class="tip" id="genTip">Tip: Use a long, unique password for every account.</div>
-  </section>
+  <p>
+   <span data-en="Password length:" data-gu="પાસવર્ડની લંબાઈ:">Password length:</span>
+   <strong id="lengthValue">16</strong>
+  </p>
+  <input type="range" id="length" min="8" max="64" value="16">
 
-  <section class="panel" id="checker">
-   <h2 id="checkTitle">Check your password strength</h2>
-   <input type="password" id="checkInput" autocomplete="off" placeholder="Type a password to check">
-   <div class="row">
-    <button class="secondary" id="showCheck">Show / Hide</button>
-    <button class="primary" id="checkBtn">Check strength</button>
-   </div>
-   <div class="meter"><div id="meterBar"></div></div>
-   <div class="status" id="strengthText">Strength: Not checked</div>
-   <div class="tip" id="checkTip">Your password is checked only in this browser. Avoid entering a password you currently use on an important account.</div>
-  </section>
+  <button class="primary full" id="generateBtn">
+   ⚡ Generate Password
+  </button>
 
-  <section class="panel" id="custom">
-   <h2 id="customTitle">Make your own password</h2>
-   <label for="customWord" id="customLabel">Your chosen word or phrase</label>
-   <input type="text" id="customWord" maxlength="40" autocomplete="off" placeholder="Type your own word or phrase">
-   <div class="options">
-    <label><input type="checkbox" id="addNums" checked> <span id="addNumsText">Add random numbers</span></label>
-    <label><input type="checkbox" id="addSyms" checked> <span id="addSymsText">Add random symbols</span></label>
-    <label><input type="checkbox" id="addUpper"> <span id="addUpperText">Use uppercase</span></label>
-   </div>
-   <button class="primary full" id="customBtn">Create my password</button>
-   <div class="result">
-    <input type="text" id="customResult" readonly placeholder="Your custom password">
-    <button class="primary" id="copyCustom">Copy</button>
-   </div>
-   <div class="tip" id="customTip">For better security, don't use your name, birthday, phone number, or a phrase other people can guess. Add random characters.</div>
-  </section>
+  <h3 data-en="Your password" data-gu="તમારો પાસવર્ડ">Your password</h3>
+  <div class="result">
+   <input type="text" id="generated" readonly placeholder="Your password">
+   <button class="primary" id="copyGenerated">Copy</button>
+  </div>
 
-  <section class="panel" id="about">
-   <h2 id="aboutTitle">About BlueToPassword</h2>
-   <p id="aboutText">BlueToPassword is a simple browser-based tool to generate passwords and check password strength.</p>
-   <div class="tip" id="privacyText">Privacy: Passwords are generated and checked on your device. This page does not send or save your passwords. Do not share your passwords with anyone.</div>
-   <h3 id="creatorText">Created by JIGAR SOLANKI</h3>
+  <div class="options">
+   <label>
+    <input type="checkbox" id="historyConsent">
+    <span data-en="Allow temporary history for this session"
+     data-gu="આ સેશન માટે અસ્થાયી હિસ્ટ્રી રાખવાની મંજૂરી આપો">
+     Allow temporary history for this session
+    </span>
+   </label>
+  </div>
+
+  <div class="tip" data-en="Tip: Use a different long password for every account."
+   data-gu="સૂચન: દરેક એકાઉન્ટ માટે અલગ અને લાંબો પાસવર્ડ રાખો.">
+   Tip: Use a different long password for every account.
+  </div>
+ </section>
+
+ <!-- PASSWORD STRENGTH -->
+ <section class="card section" id="checker">
+  <h2 data-en="Password Strength Checker" data-gu="પાસવર્ડની મજબૂતી તપાસો">
+   Password Strength Checker
+  </h2>
+
+  <input type="password" id="checkInput" autocomplete="off"
+   placeholder="Enter a password to check">
+
+  <button class="secondary" id="showPassword">Show / Hide</button>
+  <button class="primary" id="checkBtn">Check Strength</button>
+
+  <div class="meter"><div id="meterBar"></div></div>
+  <strong id="strengthResult">Not checked</strong>
+
+  <div class="tip" data-en="This is an estimate, not a guarantee. Avoid entering a password you currently use for an important account."
+   data-gu="આ માત્ર અંદાજ છે, ખાતરી નહીં. તમારા મહત્વના એકાઉન્ટનો હાલનો પાસવર્ડ અહીં ન લખશો.">
+   This is an estimate, not a guarantee. Avoid entering a password you currently use for an important account.
+  </div>
+ </section>
+
+ <!-- CUSTOM PASSWORD -->
+ <section class="card section" id="custom">
+  <h2 data-en="Make your own password" data-gu="તમારી પસંદગીનો પાસવર્ડ બનાવો">
+   Make your own password
+  </h2>
+
+  <label data-en="Your chosen word or phrase"
+   data-gu="તમારો પસંદ કરેલો શબ્દ અથવા વાક્ય">
+   Your chosen word or phrase
+  </label>
+  <input type="text" id="customWord" maxlength="40"
+   placeholder="Type your own word or phrase">
+
+  <div class="options">
+   <label><input type="checkbox" id="addNumbers" checked>
+    <span data-en="Add random numbers" data-gu="રેન્ડમ નંબર ઉમેરો">Add random numbers</span>
+   </label>
+   <label><input type="checkbox" id="addSymbols" checked>
+    <span data-en="Add random symbols" data-gu="રેન્ડમ ચિહ્નો ઉમેરો">Add random symbols</span>
+   </label>
+   <label><input type="checkbox" id="addUpper">
+    <span data-en="Use uppercase" data-gu="મોટા અક્ષરો વાપરો">Use uppercase</span>
+   </label>
+  </div>
+
+  <button class="primary full" id="customBtn">Create My Password</button>
+
+  <div class="result">
+   <input type="text" id="customResult" readonly placeholder="Your custom password">
+   <button class="primary" id="copyCustom">Copy</button>
+  </div>
+
+  <div class="tip" data-en="Avoid using your name, birthday, phone number or easy-to-guess phrases. Add random characters."
+   data-gu="તમારું નામ, જન્મતારીખ, ફોન નંબર કે સહેલાઈથી જાણી શકાય તેવું વાક્ય ન વાપરો. રેન્ડમ અક્ષરો ઉમેરો.">
+   Avoid using your name, birthday, phone number or easy-to-guess phrases. Add random characters.
+  </div>
+ </section>
+
+ <!-- PASSWORD HISTORY -->
+ <section class="card section" id="history">
+  <h2 data-en="Temporary Password History" data-gu="અસ્થાયી પાસવર્ડ હિસ્ટ્રી">
+   Temporary Password History
+  </h2>
+  <p class="muted" data-en="History is available only during this page session and only when you enable permission in Generator. It is cleared when you reload or close the page."
+   data-gu="હિસ્ટ્રી ફક્ત આ પેજના સેશન દરમિયાન ઉપલબ્ધ રહેશે. Generator માં મંજૂરી આપવી જરૂરી છે. પેજ રીલોડ કે બંધ કરવાથી હિસ્ટ્રી સાફ થઈ જશે.">
+   History is available only during this page session and only when you enable permission in Generator. It is cleared when you reload or close the page.
+  </p>
+  <div id="historyList">No passwords in history.</div>
+  <button class="secondary" id="clearHistory">Clear History</button>
+ </section>
+
+ <!-- QR CODE -->
+ <section class="card section" id="qrsection">
+  <h2 data-en="QR Code Generator" data-gu="QR કોડ બનાવો">
+   QR Code Generator
+  </h2>
+  <p class="muted" data-en="Create a QR code from ordinary text or a website link. Do not enter private passwords or sensitive information."
+   data-gu="સામાન્ય લખાણ અથવા વેબસાઇટ લિંકનો QR કોડ બનાવો. ખાનગી પાસવર્ડ કે સંવેદનશીલ માહિતી ન લખશો.">
+   Create a QR code from ordinary text or a website link. Do not enter private passwords or sensitive information.
+  </p>
+  <input type="text" id="qrText" placeholder="Enter text or website link">
+  <button class="primary" id="makeQR">Create QR Code</button>
+  <div id="qr"></div>
+  <button class="secondary" id="clearQR">Clear QR</button>
+ </section>
+
+ <!-- SECURITY TIPS -->
+ <section class="card section" id="tips">
+  <h2 data-en="Security Tips" data-gu="સુરક્ષાની સલાહ">
+   Security Tips
+  </h2>
+  <div class="tip" data-en="Use a different password for every account."
+   data-gu="દરેક એકાઉન્ટ માટે અલગ પાસવર્ડ રાખો.">
+   Use a different password for every account.
+  </div>
+  <div class="tip" data-en="Choose long passwords with a mix of character types."
+   data-gu="વિવિધ પ્રકારના અક્ષરો ધરાવતા લાંબા પાસવર્ડ પસંદ કરો.">
+   Choose long passwords with a mix of character types.
+  </div>
+  <div class="tip" data-en="Never share your password with anyone."
+   data-gu="તમારો પાસવર્ડ કોઈની સાથે શેર કરશો નહીં.">
+   Never share your password with anyone.
+  </div>
+  <div class="tip" data-en="Turn on two-factor authentication when available."
+   data-gu="સુવિધા ઉપલબ્ધ હોય ત્યારે Two-Factor Authentication ચાલુ કરો.">
+   Turn on two-factor authentication when available.
+  </div>
+  <div class="tip" data-en="Avoid names, birthdays and phone numbers."
+   data-gu="નામ, જન્મતારીખ અને ફોન નંબરનો ઉપયોગ ટાળો.">
+   Avoid names, birthdays and phone numbers.
+  </div>
+  <div class="tip" data-en="Use a trusted password manager to store passwords."
+   data-gu="પાસવર્ડ સાચવવા માટે વિશ્વસનીય Password Manager વાપરો.">
+   Use a trusted password manager to store passwords.
+  </div>
+ </section>
+
+ <!-- ABOUT -->
+ <section class="card section" id="about">
+  <h2 data-en="About BlueToPassword" data-gu="BlueToPassword વિશે">
+   About BlueToPassword
+  </h2>
+  <p data-en="BlueToPassword is a browser-based tool to generate passwords and learn about password security."
+   data-gu="BlueToPassword એ બ્રાઉઝરમાં ચાલતું સાધન છે, જે પાસવર્ડ બનાવે છે અને પાસવર્ડની સુરક્ષા સમજવામાં મદદ કરે છે.">
+   BlueToPassword is a browser-based tool to generate passwords and learn about password security.
+  </p>
+
+  <div class="creator">
+   <strong>JIGAR SOLANKI</strong>
    <p>Founder &amp; Creator of BlueToPassword</p>
-  </section>
+   <p class="muted">Created with the goal of making password security easier to understand.</p>
+  </div>
+
+  <h2 data-en="Privacy" data-gu="ગોપનીયતા">Privacy</h2>
+  <p class="muted" data-en="Passwords are generated and checked in your browser. This website does not send or permanently save your passwords. Temporary history exists only in page memory. The QR feature loads a third-party library from a CDN."
+   data-gu="પાસવર્ડ તમારા બ્રાઉઝરમાં જ બને છે અને તપાસાય છે. વેબસાઇટ પાસવર્ડ મોકલતી કે કાયમી સાચવતી નથી. અસ્થાયી હિસ્ટ્રી ફક્ત પેજની મેમરીમાં રહે છે. QR સુવિધા માટે બહારની લાઇબ્રેરી લોડ થાય છે.">
+   Passwords are generated and checked in your browser. This website does not send or permanently save your passwords. Temporary history exists only in page memory. The QR feature loads a third-party library from a CDN.
+  </p>
  </section>
 </main>
 
 <footer>
- <strong>💙 Created by JIGAR SOLANKI</strong><br>
+ <strong>🛡 JIGAR SOLANKI</strong><br>
  Founder &amp; Creator of BlueToPassword<br>
- BlueToPassword 2.0 · Stay Safe, Stay Secure
+ © 2026 BlueToPassword. All Rights Reserved.
 </footer>
 
 <script>
-const $ = id => document.getElementById(id);
-let lang = "en";
+"use strict";
 
-const words = {
+const $ = id => document.getElementById(id);
+let passwordHistory = [];
+let language = "en";
+
+const messages = {
  en:{
-  tagline:"Your password generator and strength checker",
-  gen:"⚡ Generator",check:"🛡 Strength Checker",custom:"✍ Custom Password",about:"ℹ About",
-  genTitle:"Create a strong password",up:"Uppercase (A-Z)",low:"Lowercase (a-z)",
-  num:"Numbers (0-9)",sym:"Symbols (!@#)",length:"Password length:",
-  generate:"⚡ Generate Password",your:"Your password",copy:"Copy",
-  genTip:"Tip: Use a long, unique password for every account.",
-  checkTitle:"Check your password strength",placeholder:"Type a password to check",
-  show:"Show / Hide",checkBtn:"Check strength",notChecked:"Strength: Not checked",
-  checkTip:"Your password is checked only in this browser. Avoid entering a password you currently use on an important account.",
-  customTitle:"Make your own password",customLabel:"Your chosen word or phrase",
-  customPlaceholder:"Type your own word or phrase",addNums:"Add random numbers",
-  addSyms:"Add random symbols",addUpper:"Use uppercase",customBtn:"Create my password",
-  customTip:"For better security, don't use your name, birthday, phone number, or a phrase other people can guess. Add random characters.",
-  aboutTitle:"About BlueToPassword",
-  aboutText:"BlueToPassword is a simple browser-based tool to generate passwords and check password strength.",
-  privacy:"Privacy: Passwords are generated and checked on your device. This page does not send or save your passwords. Do not share your passwords with anyone.",
-  weak:"Weak",medium:"Medium",strong:"Strong",very:"Very strong",empty:"Enter a password first.",
-  noOptions:"Choose at least one character type.",enterCustom:"Enter your own word or phrase first.",
-  copied:"Copied!",copyFail:"Could not copy. Please select and copy manually."
+  copied:"Copied!",copyError:"Copy failed. Please copy manually.",
+  noOptions:"Please select at least one character type.",
+  noWord:"Please enter your own word or phrase.",
+  noPassword:"Please enter a password first.",
+  noQR:"Please enter some text first.",
+  noLibrary:"QR library could not load. Check your internet connection.",
+  emptyHistory:"No passwords in history.",
+  weak:"Weak",fair:"Fair",good:"Good",strong:"Strong",very:"Very Strong",
+  notChecked:"Not checked"
  },
  gu:{
-  tagline:"પાસવર્ડ બનાવો અને તેની મજબૂતી તપાસો",
-  gen:"⚡ પાસવર્ડ બનાવો",check:"🛡 મજબૂતી તપાસો",custom:"✍ પોતાનો પાસવર્ડ",about:"ℹ માહિતી",
-  genTitle:"મજબૂત પાસવર્ડ બનાવો",up:"મોટા અક્ષરો (A-Z)",low:"નાના અક્ષરો (a-z)",
-  num:"નંબરો (0-9)",sym:"ચિહ્નો (!@#)",length:"પાસવર્ડની લંબાઈ:",
-  generate:"⚡ પાસવર્ડ બનાવો",your:"તમારો પાસવર્ડ",copy:"કૉપી કરો",
-  genTip:"સૂચન: દરેક એકાઉન્ટ માટે અલગ અને લાંબો પાસવર્ડ રાખો.",
-  checkTitle:"પાસવર્ડની મજબૂતી તપાસો",placeholder:"તપાસવા માટે પાસવર્ડ લખો",
-  show:"બતાવો / છુપાવો",checkBtn:"મજબૂતી તપાસો",notChecked:"મજબૂતી: તપાસ કરી નથી",
-  checkTip:"પાસવર્ડની તપાસ આ બ્રાઉઝરમાં જ થાય છે. મહત્વના એકાઉન્ટમાં વાપરતા હો તે પાસવર્ડ અહીં ન લખવો વધુ સારું.",
-  customTitle:"તમારી પસંદગીનો પાસવર્ડ બનાવો",customLabel:"તમારો પસંદ કરેલો શબ્દ અથવા વાક્ય",
-  customPlaceholder:"તમારો શબ્દ અથવા વાક્ય લખો",addNums:"રેન્ડમ નંબર ઉમેરો",
-  addSyms:"રેન્ડમ ચિહ્નો ઉમેરો",addUpper:"મોટા અક્ષરો વાપરો",customBtn:"મારો પાસવર્ડ બનાવો",
-  customTip:"સુરક્ષા માટે તમારું નામ, જન્મતારીખ, ફોન નંબર અથવા સહેલાઈથી જાણી શકાય તેવું વાક્ય ન વાપરો. રેન્ડમ અક્ષરો ઉમેરો.",
-  aboutTitle:"BlueToPassword વિશે",
-  aboutText:"BlueToPassword એ બ્રાઉઝરમાં ચાલતું સરળ સાધન છે, જે પાસવર્ડ બનાવે છે અને તેની મજબૂતી તપાસે છે.",
-  privacy:"ગોપનીયતા: પાસવર્ડ તમારા ડિવાઇસમાં જ બને છે અને તપાસાય છે. આ પેજ પાસવર્ડ મોકલતું કે સેવ કરતું નથી. તમારો પાસવર્ડ કોઈને આપશો નહીં.",
-  weak:"નબળો",medium:"મધ્યમ",strong:"મજબૂત",very:"ખૂબ મજબૂત",empty:"પહેલાં પાસવર્ડ લખો.",
-  noOptions:"ઓછામાં ઓછો એક અક્ષર પ્રકાર પસંદ કરો.",enterCustom:"પહેલાં તમારો શબ્દ અથવા વાક્ય લખો.",
-  copied:"કૉપી થઈ ગયો!",copyFail:"કૉપી ન થઈ શક્યો. જાતે પસંદ કરીને કૉપી કરો."
+  copied:"કૉપી થઈ ગયો!",copyError:"કૉપી ન થઈ શક્યો. જાતે કૉપી કરો.",
+  noOptions:"ઓછામાં ઓછો એક અક્ષર પ્રકાર પસંદ કરો.",
+  noWord:"પહેલાં તમારો શબ્દ અથવા વાક્ય લખો.",
+  noPassword:"પહેલાં પાસવર્ડ લખો.",
+  noQR:"પહેલાં લખાણ દાખલ કરો.",
+  noLibrary:"QR લાઇબ્રેરી લોડ થઈ શકી નથી. ઇન્ટરનેટ તપાસો.",
+  emptyHistory:"હિસ્ટ્રીમાં કોઈ પાસવર્ડ નથી.",
+  weak:"નબળો",fair:"સામાન્ય",good:"સારો",strong:"મજબૂત",very:"ખૂબ મજબૂત",
+  notChecked:"તપાસ કરી નથી"
  }
 };
 
-function t(key){return words[lang][key] || words.en[key] || key}
-function applyLanguage(){
- const map={
-  tagline:"tagline",tabGen:"gen",tabCheck:"check",tabCustom:"custom",tabAbout:"about",
-  genTitle:"genTitle",upText:"up",lowText:"low",numText:"num",symText:"sym",
-  generateBtn:"generate",yourPass:"your",copyGenerated:"copy",genTip:"genTip",
-  checkTitle:"checkTitle",showCheck:"show",checkBtn:"checkBtn",checkTip:"checkTip",
-  customTitle:"customTitle",customLabel:"customLabel",addNumsText:"addNums",
-  addSymsText:"addSyms",addUpperText:"addUpper",customBtn:"customBtn",
-  customTip:"customTip",aboutTitle:"aboutTitle",aboutText:"aboutText",privacyText:"privacy"
- };
- Object.entries(map).forEach(([id,key])=>$(id).textContent=t(key));
- $("checkInput").placeholder=t("placeholder");
- $("customWord").placeholder=t("customPlaceholder");
- $("lengthText").childNodes[0].textContent=t("length")+" ";
- $("language").value=lang;
-}
-$("language").addEventListener("change",e=>{lang=e.target.value;applyLanguage();});
-$("themeBtn").addEventListener("click",()=>document.body.classList.toggle("light"));
+function msg(key){return messages[language][key] || messages.en[key]}
 
-document.querySelectorAll("[data-tab]").forEach(btn=>{
- btn.addEventListener("click",()=>{
+function setLanguage(){
+ language=$("language").value;
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.dataset[language];
+ });
+ $("checkInput").placeholder=language==="gu"?"તપાસવા માટે પાસવર્ડ લખો":"Enter a password to check";
+ $("customWord").placeholder=language==="gu"?"તમારો શબ્દ અથવા વાક્ય લખો":"Type your own word or phrase";
+ $("qrText").placeholder=language==="gu"?"લખાણ અથવા વેબસાઇટ લિંક લખો":"Enter text or website link";
+ $("strengthResult").textContent=msg("notChecked");
+}
+$("language").addEventListener("change",setLanguage);
+
+$("themeBtn").addEventListener("click",()=>{
+ document.body.classList.toggle("light");
+});
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
   document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-  btn.classList.add("active");$(btn.dataset.tab).classList.add("active");
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.tab).classList.add("active");
  });
 });
 
@@ -268,86 +513,228 @@ $("length").addEventListener("input",()=>{
 });
 
 function randomIndex(max){
- const array=new Uint32Array(1);
- const limit=Math.floor(0x100000000/max)*max;
- let n;
- do{crypto.getRandomValues(array);n=array[0]}while(n>=limit);
- return n%max;
+ const data=new Uint32Array(1);
+ const limit=Math.floor(4294967296/max)*max;
+ do{
+  crypto.getRandomValues(data);
+ }while(data[0]>=limit);
+ return data[0]%max;
 }
-function randomChar(chars){return chars[randomIndex(chars.length)]}
-function shuffle(str){
- const a=[...str];
- for(let i=a.length-1;i>0;i--){
-  const j=randomIndex(i+1);[a[i],a[j]]=[a[j],a[i]];
+
+function randomChar(chars){
+ return chars[randomIndex(chars.length)];
+}
+
+function shuffle(text){
+ const chars=[...text];
+ for(let i=chars.length-1;i>0;i--){
+  const j=randomIndex(i+1);
+  [chars[i],chars[j]]=[chars[j],chars[i]];
  }
- return a.join("");
+ return chars.join("");
 }
+
+function addToHistory(password){
+ if(!$("historyConsent").checked)return;
+ passwordHistory.unshift(password);
+ passwordHistory=passwordHistory.slice(0,10);
+ renderHistory();
+}
+
+function renderHistory(){
+ const list=$("historyList");
+ list.replaceChildren();
+
+ if(passwordHistory.length===0){
+  list.textContent=msg("emptyHistory");
+  return;
+ }
+
+ passwordHistory.forEach(password=>{
+  const row=document.createElement("div");
+  row.className="historyItem";
+
+  const value=document.createElement("span");
+  value.textContent=password;
+
+  const copyButton=document.createElement("button");
+  copyButton.textContent="Copy";
+  copyButton.addEventListener("click",()=>copyText(password));
+
+  row.append(value,copyButton);
+  list.appendChild(row);
+ });
+}
+
+function clearHistory(){
+ passwordHistory=[];
+ renderHistory();
+}
+$("clearHistory").addEventListener("click",clearHistory);
+
 function generatePassword(){
- let sets=[];
+ const sets=[];
+
  if($("upper").checked)sets.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
  if($("lower").checked)sets.push("abcdefghijklmnopqrstuvwxyz");
  if($("numbers").checked)sets.push("0123456789");
- if($("symbols").checked)sets.push("!@#$%^&*()-_=+[]{};:,.?");
- if(!sets.length){alert(t("noOptions"));return}
+ if($("symbols").checked)sets.push("!@#$%^&*()-_=+?");
+
+ if(sets.length===0){
+  alert(msg("noOptions"));
+  return;
+ }
+
  const length=Number($("length").value);
- let result=sets.map(set=>randomChar(set));
  const all=sets.join("");
- while(result.length<length)result.push(randomChar(all));
- $("generated").value=shuffle(result.join(""));
+ const result=sets.map(set=>randomChar(set));
+
+ while(result.length<length){
+  result.push(randomChar(all));
+ }
+
+ const password=shuffle(result.join(""));
+ $("generated").value=password;
+ addToHistory(password);
 }
 $("generateBtn").addEventListener("click",generatePassword);
-generatePassword();
 
-async function copyValue(id){
- const field=$(id);
- if(!field.value)return;
- try{
-  await navigator.clipboard.writeText(field.value);
-  alert(t("copied"));
- }catch(e){
-  field.select();
-  try{document.execCommand("copy");alert(t("copied"))}
-  catch(err){alert(t("copyFail"))}
+function makeCustomPassword(){
+ let word=$("customWord").value.trim();
+
+ if(!word){
+  alert(msg("noWord"));
+  return;
  }
-}
-$("copyGenerated").addEventListener("click",()=>copyValue("generated"));
-$("copyCustom").addEventListener("click",()=>copyValue("customResult"));
 
-function strength(password){
+ if($("addUpper").checked){
+  word=word.toUpperCase();
+ }
+
+ let extra="";
+
+ if($("addNumbers").checked){
+  extra+=randomChar("0123456789");
+  extra+=randomChar("0123456789");
+  extra+=randomChar("0123456789");
+ }
+
+ if($("addSymbols").checked){
+  extra+=randomChar("!@#$%&*?");
+  extra+=randomChar("!@#$%&*?");
+ }
+
+ if(!extra){
+  alert(msg("noOptions"));
+  return;
+ }
+
+ const password=shuffle(word+extra);
+ $("customResult").value=password;
+ addToHistory(password);
+}
+$("customBtn").addEventListener("click",makeCustomPassword);
+
+function estimateStrength(password){
  let score=0;
+
+ if(password.length>=8)score++;
  if(password.length>=12)score++;
  if(password.length>=16)score++;
  if(/[a-z]/.test(password)&&/[A-Z]/.test(password))score++;
  if(/[0-9]/.test(password))score++;
  if(/[^A-Za-z0-9]/.test(password))score++;
+
+ if(/(.)\1{3,}/.test(password))score--;
  if(password.length<8)score=0;
- return Math.min(score,5);
+
+ return Math.max(0,Math.min(5,score));
 }
+
 function checkStrength(){
- const p=$("checkInput").value;
- if(!p){alert(t("empty"));return}
- const score=strength(p);
- const levels=[t("weak"),t("weak"),t("medium"),t("medium"),t("strong"),t("very")];
- $("strengthText").textContent="Strength: "+levels[score];
+ const password=$("checkInput").value;
+
+ if(!password){
+  alert(msg("noPassword"));
+  return;
+ }
+
+ const score=estimateStrength(password);
+ const levels=["weak","weak","fair","good","strong","very"];
+ $("strengthResult").textContent=msg(levels[score]);
  $("meterBar").style.width=(score*20)+"%";
- $("meterBar").style.background=score<2?"#ef5555":score<4?"#f5b942":"#20df79";
+
+ const colors=["#ef5555","#ef5555","#f5b942","#f5b942","#20c979","#20df79"];
+ $("meterBar").style.background=colors[score];
 }
 $("checkBtn").addEventListener("click",checkStrength);
-$("showCheck").addEventListener("click",()=>{
- $("checkInput").type=$("checkInput").type==="password"?"text":"password";
+
+$("showPassword").addEventListener("click",()=>{
+ $("checkInput").type=
+  $("checkInput").type==="password"?"text":"password";
 });
 
-$("customBtn").addEventListener("click",()=>{
- let phrase=$("customWord").value.trim();
- if(!phrase){alert(t("enterCustom"));return}
- if($("addUpper").checked)phrase=phrase.toUpperCase();
- let extra="";
- if($("addNums").checked)extra+=randomChar("0123456789")+randomChar("0123456789");
- if($("addSyms").checked)extra+=randomChar("!@#$%&*?")+randomChar("!@#$%&*?");
- $("customResult").value=shuffle(phrase+extra);
+async function copyText(text){
+ if(!text)return;
+
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const field=document.createElement("textarea");
+   field.value=text;
+   document.body.appendChild(field);
+   field.select();
+   const success=document.execCommand("copy");
+   field.remove();
+   if(!success)throw new Error("Copy failed");
+  }
+  alert(msg("copied"));
+ }catch(error){
+  alert(msg("copyError"));
+ }
+}
+
+$("copyGenerated").addEventListener("click",()=>{
+ copyText($("generated").value);
 });
-applyLanguage();
+$("copyCustom").addEventListener("click",()=>{
+ copyText($("customResult").value);
+});
+
+function makeQR(){
+ const text=$("qrText").value.trim();
+
+ if(!text){
+  alert(msg("noQR"));
+  return;
+ }
+
+ if(typeof QRCode==="undefined"){
+  alert(msg("noLibrary"));
+  return;
+ }
+
+ $("qr").replaceChildren();
+
+ new QRCode($("qr"),{
+  text:text,
+  width:190,
+  height:190,
+  correctLevel:QRCode.CorrectLevel.M
+ });
+}
+$("makeQR").addEventListener("click",makeQR);
+
+$("clearQR").addEventListener("click",()=>{
+ $("qr").replaceChildren();
+ $("qrText").value="";
+});
+
+setLanguage();
+renderHistory();
+generatePassword();
 </script>
 </body>
-     </html>
+           </html>
  
