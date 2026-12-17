@@ -3,261 +3,238 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07142f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061329">
 <meta name="google-site-verification" content="KWpA8rfi6zGPtJOf3msTBv-Cxr9IHqOdLiaPWxm0Uew">
-<title>BlueToPassword 5.0 Ultimate</title>
+<title>BlueToPassword 6.0 Premium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--bg:#061126;--panel:#0c1b36;--panel2:#102344;--blue:#1687ff;--cyan:#28d8ff;--text:#edf6ff;--muted:#91a8c8;--border:#1c3a62;--shadow:0 15px 45px #0005}
+:root{--bg:#050e20;--panel:#0b1b35;--panel2:#102747;--text:#edf6ff;--muted:#91a9c9;--line:#1b3d65;--blue:#1687ff;--cyan:#28dfff;--shadow:0 18px 50px #0006}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#102d57 0%,var(--bg) 55%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
-body.light{--bg:#edf5ff;--panel:#fff;--panel2:#eaf3ff;--text:#10213c;--muted:#5c7190;--border:#ccdcf0;background:#edf5ff}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#174779 0%,var(--bg) 58%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+body.light{--bg:#edf5ff;--panel:#fff;--panel2:#e5f0ff;--text:#10213c;--muted:#5d7190;--line:#c9dbf1;background:#edf5ff}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:#07142fee;backdrop-filter:blur(18px);border-bottom:1px solid #1d416a;padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.light header{background:#ffffffed}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}
-.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0875ff,#20d8ff);box-shadow:0 0 25px #1687ff77;color:white;font-weight:900;font-size:17px}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.header-actions{display:flex;gap:8px}
-.iconbtn{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 12px}
-.layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1450px;margin:auto;min-height:calc(100vh - 68px)}
-aside{padding:24px 15px;border-right:1px solid var(--border)}
-.nav-title{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;margin:15px 10px}
+header{height:72px;position:sticky;top:0;z-index:30;background:#061329eF;backdrop-filter:blur(18px);border-bottom:1px solid #21466f;padding:0 4%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.light header{background:#fffffff0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.5px}
+.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#0875ff,#25e1ff);box-shadow:0 0 25px #1687ff80;color:white;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}
+.actions{display:flex;gap:8px;align-items:center}
+select,.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 72px)}
+aside{padding:22px 14px;border-right:1px solid var(--line)}
+.navtitle{font-size:10px;color:var(--muted);letter-spacing:2px;font-weight:800;margin:14px 10px}
 .nav{display:flex;flex-direction:column;gap:5px}
-.nav button{border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;display:flex;gap:12px;align-items:center;font-size:13px}
-.nav button:hover,.nav button.active{background:linear-gradient(100deg,#0875ff33,#20d8ff12);color:var(--cyan)}
+.nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;font-size:13px}
+.nav button:hover,.nav button.active{background:linear-gradient(100deg,#0875ff30,#20d8ff10);border-color:#1b5b92;color:var(--cyan)}
 main{padding:28px;min-width:0}
-.hero{padding:28px;border:1px solid #1b4a7c;border-radius:22px;background:linear-gradient(120deg,#0d2c55,#0a1931 70%);position:relative;overflow:hidden;margin-bottom:25px}
-.hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-65px;top:-120px;background:#1687ff33;filter:blur(4px)}
-.hero h1{font-size:clamp(25px,4vw,39px);margin:0 0 10px;letter-spacing:-1.5px}
+.hero{position:relative;overflow:hidden;border:1px solid #20548a;border-radius:23px;padding:32px;background:linear-gradient(120deg,#0c2e59,#08182f 75%);box-shadow:var(--shadow);margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-130px;background:#1687ff35;filter:blur(10px)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#39d9ff;font-weight:800}
+.hero h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;margin:14px 0 10px}
 .gradient{background:linear-gradient(90deg,#48a0ff,#30e5ff);background-clip:text;color:transparent}
-.hero p{color:#a8bfdf;max-width:650px;line-height:1.7;font-size:13px}
-.eyebrow{font-size:10px;color:#36d5ff;letter-spacing:2px;font-weight:800;margin-bottom:12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
-.stat,.card,.workspace{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
-.stat strong{display:block;font-size:24px;margin-bottom:4px}
-.stat span{color:var(--muted);font-size:11px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 0 13px}
-.section-head h2{font-size:17px;margin:0}
-.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
-.search{width:min(280px,50%);background:var(--panel);border:1px solid var(--border);padding:11px 13px;border-radius:10px;color:var(--text);outline:none}
-.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tool-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px;text-align:left;color:var(--text);transition:.2s;min-height:116px}
-.tool-card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 28px #1687ff20}
-.tool-icon{width:37px;height:37px;border-radius:11px;background:#1687ff1c;display:grid;place-items:center;font-size:19px;margin-bottom:12px}
-.tool-card strong{display:block;font-size:13px;margin-bottom:6px}
-.tool-card small{font-size:10px;color:var(--muted);line-height:1.5}
+.hero p{color:#b0c8e8;font-size:13px;line-height:1.8;max-width:650px}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(100deg,#0875ff,#10bce9);color:white;font-weight:700;font-size:12px}
+.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.stat,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
+.stat strong{font-size:23px;display:block;margin-bottom:5px}
+.stat span{font-size:11px;color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 14px}
+.head h2{font-size:18px;margin:0}
+.head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.search{max-width:270px;width:50%;padding:11px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tool{position:relative;text-align:left;min-height:122px;padding:16px;background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;color:var(--text);transition:.2s}
+.tool:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 10px 30px #1687ff25}
+.tool .ico{width:38px;height:38px;border-radius:12px;background:#1687ff25;display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.tool strong{display:block;font-size:13px;margin-bottom:6px}
+.tool small{font-size:10px;color:var(--muted);line-height:1.5}
 .workspace{margin-top:18px;min-height:250px}
-.workspace h2{font-size:19px;margin:0 0 7px}
-.workspace .desc{color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.6}
+.workspace h2{font-size:20px;margin:0 0 7px}
+.desc{color:var(--muted);font-size:12px;margin:0 0 20px;line-height:1.6}
 .field{margin:13px 0}
 label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-input[type=text],input[type=number],input[type=password],textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;outline:none}
-textarea{min-height:100px;resize:vertical}
+input[type=text],input[type=number],input[type=password],textarea,.field select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}
+textarea{min-height:95px;resize:vertical}
 input:focus,textarea:focus,select:focus{border-color:var(--blue)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
-.btn{border:0;border-radius:10px;padding:11px 16px;background:linear-gradient(100deg,#0875ff,#12b8e9);color:white;font-weight:700;font-size:12px}
-.btn.secondary{background:var(--panel2);border:1px solid var(--border);color:var(--text)}
-.btn.danger{background:#b72e4a}
-.result{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:14px;overflow-wrap:anywhere;line-height:1.6;font-size:13px}
-.result strong{color:var(--cyan)}
-.checks{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.checks{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0}
 .checks label{display:flex;align-items:center;gap:6px;margin:0}
-.meter{height:7px;background:var(--panel2);border-radius:10px;overflow:hidden;margin-top:10px}
+.result{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px;margin:13px 0;overflow-wrap:anywhere;font-size:13px;line-height:1.7}
+.meter{height:7px;background:var(--panel2);border-radius:8px;overflow:hidden;margin-top:10px}
 .meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff526c,#ffbd43,#19d69b)}
 .hidden{display:none!important}
-#qrOutput{background:white;display:inline-block;padding:12px;border-radius:10px;margin-top:15px}
-#qrOutput img{display:block}
-footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:35px}
+#qrOutput{display:inline-block;background:white;padding:12px;border-radius:10px;margin:14px 0}
+.favorite{float:right;border:0;background:none;color:#ffd166;font-size:22px}
+.small{font-size:10px;color:var(--muted);line-height:1.7}
+footer{text-align:center;padding:32px 10px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:35px}
 footer strong{color:var(--cyan);letter-spacing:1px}
-.favorite{float:right;color:#ffc84c;background:none;border:0;font-size:19px}
-.smallnote{font-size:10px;color:var(--muted);line-height:1.6}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123b65;color:white;padding:12px 18px;border-radius:12px;z-index:50;display:none;box-shadow:var(--shadow);font-size:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--border);padding:10px 13px;overflow:auto}.nav{flex-direction:row;width:max-content}.nav button{white-space:nowrap;padding:10px}.nav-title{display:none}main{padding:18px}.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.tools-grid{grid-template-columns:1fr 1fr;gap:8px}.tool-card{padding:12px;min-height:112px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.hero{padding:20px}.brand{font-size:15px}.logo{width:37px;height:37px}}
+#toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#123b65;color:white;padding:12px 18px;border-radius:12px;z-index:80;box-shadow:var(--shadow);font-size:12px}
+[dir=rtl] .nav button,[dir=rtl] .tool{text-align:right}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:9px;overflow-x:auto}.nav{flex-direction:row;width:max-content}.nav button{white-space:nowrap;padding:10px}.navtitle{display:none}main{padding:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){header{padding:0 12px;height:65px}.brand{font-size:14px}.logo{width:37px;height:37px}.brand small{font-size:8px}.actions select{max-width:105px;padding:8px;font-size:11px}.hero{padding:21px}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.tool{padding:12px;min-height:115px}.grid{gap:8px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">BT</div><div>BlueToPassword<small>ULTIMATE TOOL HUB 5.0</small></div></div>
- <div class="header-actions">
+ <div class="brand"><div class="logo">BT</div><div>BlueToPassword<small>PREMIUM GLOBAL 6.0</small></div></div>
+ <div class="actions">
+  <select id="language" aria-label="Language" onchange="setLanguage(this.value)">
+   <option value="en">🇬🇧 English</option>
+   <option value="gu">🇮🇳 ગુજરાતી</option>
+   <option value="hi">🇮🇳 हिन्दी</option>
+   <option value="es">🇪🇸 Español</option>
+   <option value="fr">🇫🇷 Français</option>
+   <option value="ar">🇸🇦 العربية</option>
+  </select>
   <button class="iconbtn" onclick="toggleTheme()" title="Theme">◐</button>
-  <button class="iconbtn" onclick="showToast('BlueToPassword 5.0')">ⓘ</button>
  </div>
 </header>
 <div class="layout">
 <aside>
- <div class="nav-title">MAIN MENU</div>
+ <div class="navtitle" data-t="menu">MAIN MENU</div>
  <div class="nav">
-  <button class="active" onclick="goHome(this)">⌂ Dashboard</button>
-  <button onclick="showFavorites(this)">☆ Favorites</button>
-  <button onclick="openTool('security',this)">♧ Security Center</button>
-  <button onclick="openTool('about',this)">ⓘ About</button>
+  <button class="active" onclick="goHome(this)" data-t="dashboard">⌂ Dashboard</button>
+  <button onclick="showFavorites(this)" data-t="favorites">☆ Favorites</button>
+  <button onclick="openTool('security',this)" data-t="security">🛡 Security Center</button>
+  <button onclick="openTool('about',this)" data-t="about">ⓘ About</button>
  </div>
- <div class="nav-title">QUICK ACCESS</div>
+ <div class="navtitle" data-t="quick">QUICK ACCESS</div>
  <div class="nav">
-  <button onclick="openTool('password')">🔐 Password Generator</button>
-  <button onclick="openTool('qr')">▦ QR Generator</button>
-  <button onclick="openTool('image')">▧ Image Compressor</button>
-  <button onclick="openTool('json')">{} JSON Formatter</button>
+  <button onclick="openTool('password')" data-t="password">🔐 Password Generator</button>
+  <button onclick="openTool('qr')" data-t="qr">▦ QR Generator</button>
+  <button onclick="openTool('image')" data-t="image">🖼 Image Compressor</button>
+  <button onclick="openTool('json')" data-t="json">{} JSON Formatter</button>
  </div>
- <p class="smallnote" style="padding:10px">Your privacy matters. Most tools process data locally in your browser.</p>
+ <p class="small" style="padding:10px" data-t="privacy">Your privacy matters. Most tools process data locally.</p>
 </aside>
 <main>
  <section id="home">
   <div class="hero">
-   <div class="eyebrow">WELCOME TO YOUR DIGITAL WORKSPACE</div>
-   <h1>Powerful Tools.<br><span class="gradient">One Blue Universe.</span></h1>
-   <p>A smart collection of password, security, text, image and productivity tools — designed for a faster digital experience.</p>
-   <button class="btn" onclick="document.getElementById('toolSearch').focus()">Explore Tools ↓</button>
+   <div class="eyebrow">BLUE TECHNOLOGY • GLOBAL EDITION</div>
+   <h1 data-t="hero">Powerful Tools.<br><span class="gradient">One Blue Universe.</span></h1>
+   <p data-t="intro">A premium collection of password, security, text, image and productivity tools — designed for a faster digital experience.</p>
+   <button class="btn" onclick="document.getElementById('toolSearch').focus()" data-t="explore">Explore Tools ↓</button>
   </div>
   <div class="stats">
-   <div class="stat"><strong>20+</strong><span>Useful tools</span></div>
-   <div class="stat"><strong>5.0</strong><span>Ultimate edition</span></div>
-   <div class="stat"><strong>Local</strong><span>Privacy-first tools</span></div>
+   <div class="stat"><strong>18+</strong><span data-t="useful">Useful tools</span></div>
+   <div class="stat"><strong>6.0</strong><span data-t="edition">Premium edition</span></div>
+   <div class="stat"><strong>Local</strong><span data-t="local">Privacy-first tools</span></div>
   </div>
-  <div class="section-head"><div><h2>Explore Tools</h2><p>Choose a tool to get started</p></div><input class="search" id="toolSearch" placeholder="Search tools..." oninput="filterTools()"></div>
-  <div class="tools-grid" id="toolsGrid"></div>
+  <div class="head"><div><h2 data-t="exploreTitle">Explore Tools</h2><p data-t="choose">Choose a tool to get started</p></div><input class="search" id="toolSearch" placeholder="Search tools..." oninput="filterTools()"></div>
+  <div class="grid" id="toolsGrid"></div>
  </section>
  <section id="workspace" class="workspace hidden"></section>
  <section id="favoritesPage" class="hidden">
-  <div class="section-head"><h2>☆ Favorite Tools</h2></div>
-  <div id="favoriteList" class="tools-grid"></div>
+  <div class="head"><h2 data-t="favorites">☆ Favorites</h2></div>
+  <div class="grid" id="favoriteList"></div>
  </section>
- <footer>POWERED BY BLUE TECHNOLOGY<br><br><strong>Created by JIGAR SOLANKI</strong><br><br>BlueToPassword 5.0 Ultimate · Made with care</footer>
+ <footer>POWERED BY BLUE TECHNOLOGY<br><br><strong>Created by JIGAR SOLANKI</strong><br><br>BlueToPassword 6.0 Premium Global Edition</footer>
 </main>
 </div>
 <div id="toast"></div>
 <script>
+const words={
+en:{menu:"MAIN MENU",dashboard:"⌂ Dashboard",favorites:"☆ Favorites",security:"🛡 Security Center",about:"ⓘ About",quick:"QUICK ACCESS",password:"🔐 Password Generator",qr:"▦ QR Generator",image:"🖼 Image Compressor",json:"{} JSON Formatter",privacy:"Your privacy matters. Most tools process data locally.",hero:'Powerful Tools.<br><span class="gradient">One Blue Universe.</span>',intro:"A premium collection of password, security, text, image and productivity tools — designed for a faster digital experience.",explore:"Explore Tools ↓",useful:"Useful tools",edition:"Premium edition",local:"Privacy-first tools",exploreTitle:"Explore Tools",choose:"Choose a tool to get started",search:"Search tools...",generate:"Generate",copy:"Copy",length:"Password length",upper:"Uppercase",lower:"Lowercase",numbers:"Numbers",symbols:"Symbols",enter:"Enter text",result:"Your result appears here.",download:"Download PNG",words:"Number of words",format:"Pretty Format",minify:"Minify",original:"Original",output:"Output format",quality:"Quality",width:"Maximum width",start:"Start",pause:"Pause",reset:"Reset",lap:"Lap",created:"Created by JIGAR SOLANKI",noFav:"No favorites yet.",invalid:"Invalid input",theme:"Theme"},
+gu:{menu:"મુખ્ય મેનુ",dashboard:"⌂ ડેશબોર્ડ",favorites:"☆ મનપસંદ",security:"🛡 સુરક્ષા કેન્દ્ર",about:"ⓘ વિશે",quick:"ઝડપી ટૂલ્સ",password:"🔐 પાસવર્ડ બનાવો",qr:"▦ QR કોડ બનાવો",image:"🖼 ઈમેજ કોમ્પ્રેસર",json:"{} JSON ફોર્મેટર",privacy:"તમારી પ્રાઇવસી મહત્વપૂર્ણ છે. મોટા ભાગનાં ટૂલ્સ તમારા બ્રાઉઝરમાં જ કામ કરે છે.",hero:'શક્તિશાળી ટૂલ્સ.<br><span class="gradient">એક બ્લુ યુનિવર્સ.</span>',intro:"પાસવર્ડ, સુરક્ષા, ટેક્સ્ટ, ફોટો અને રોજિંદા કામ માટેનાં પ્રીમિયમ ટૂલ્સ.",explore:"ટૂલ્સ જુઓ ↓",useful:"ઉપયોગી ટૂલ્સ",edition:"પ્રીમિયમ આવૃત્તિ",local:"પ્રાઇવસી પ્રથમ",exploreTitle:"ટૂલ્સ પસંદ કરો",choose:"શરૂ કરવા માટે ટૂલ પસંદ કરો",search:"ટૂલ શોધો...",generate:"બનાવો",copy:"કોપી કરો",length:"પાસવર્ડની લંબાઈ",upper:"મોટા અક્ષરો",lower:"નાના અક્ષરો",numbers:"નંબરો",symbols:"ચિહ્નો",enter:"લખાણ દાખલ કરો",result:"તમારું પરિણામ અહીં દેખાશે.",download:"PNG ડાઉનલોડ",words:"શબ્દોની સંખ્યા",format:"સુંદર ફોર્મેટ",minify:"નાનું ફોર્મેટ",original:"મૂળ",output:"આઉટપુટ ફોર્મેટ",quality:"ગુણવત્તા",width:"મહત્તમ પહોળાઈ",start:"શરૂ કરો",pause:"થોભો",reset:"રીસેટ",lap:"લેપ",created:"Created by JIGAR SOLANKI",noFav:"હજુ મનપસંદ ટૂલ્સ નથી.",invalid:"ખોટી માહિતી",theme:"થીમ"},
+hi:{menu:"मुख्य मेनू",dashboard:"⌂ डैशबोर्ड",favorites:"☆ पसंदीदा",security:"🛡 सुरक्षा केंद्र",about:"ⓘ परिचय",quick:"त्वरित टूल",password:"🔐 पासवर्ड जनरेटर",qr:"▦ QR कोड",image:"🖼 इमेज कंप्रेसर",json:"{} JSON फॉर्मेटर",privacy:"आपकी गोपनीयता महत्वपूर्ण है। अधिकतर टूल आपके ब्राउज़र में काम करते हैं।",hero:'शक्तिशाली टूल।<br><span class="gradient">एक ब्लू यूनिवर्स।</span>',intro:"पासवर्ड, सुरक्षा, टेक्स्ट, इमेज और उत्पादकता के लिए प्रीमियम टूल।",explore:"टूल देखें ↓",useful:"उपयोगी टूल",edition:"प्रीमियम संस्करण",local:"गोपनीयता पहले",exploreTitle:"टूल चुनें",choose:"शुरू करने के लिए टूल चुनें",search:"टूल खोजें...",generate:"बनाएं",copy:"कॉपी करें",length:"पासवर्ड की लंबाई",upper:"बड़े अक्षर",lower:"छोटे अक्षर",numbers:"नंबर",symbols:"चिह्न",enter:"टेक्स्ट लिखें",result:"आपका परिणाम यहां दिखेगा।",download:"PNG डाउनलोड",words:"शब्दों की संख्या",format:"फॉर्मेट करें",minify:"मिनिफाई",original:"मूल",output:"आउटपुट फॉर्मेट",quality:"गुणवत्ता",width:"अधिकतम चौड़ाई",start:"शुरू",pause:"रोकें",reset:"रीसेट",lap:"लैप",created:"Created by JIGAR SOLANKI",noFav:"अभी कोई पसंदीदा टूल नहीं।",invalid:"गलत इनपुट",theme:"थीम"},
+es:{menu:"MENÚ PRINCIPAL",dashboard:"⌂ Panel",favorites:"☆ Favoritos",security:"🛡 Centro de seguridad",about:"ⓘ Acerca de",quick:"ACCESO RÁPIDO",password:"🔐 Generador de contraseñas",qr:"▦ Generador QR",image:"🖼 Compresor de imágenes",json:"{} Formateador JSON",privacy:"Tu privacidad importa. La mayoría de las herramientas funcionan localmente.",hero:'Herramientas potentes.<br><span class="gradient">Un universo azul.</span>',intro:"Herramientas premium de contraseñas, seguridad, texto, imágenes y productividad.",explore:"Explorar herramientas ↓",useful:"Herramientas útiles",edition:"Edición premium",local:"Privacidad primero",exploreTitle:"Explorar herramientas",choose:"Elige una herramienta para comenzar",search:"Buscar herramientas...",generate:"Generar",copy:"Copiar",length:"Longitud de contraseña",upper:"Mayúsculas",lower:"Minúsculas",numbers:"Números",symbols:"Símbolos",enter:"Introduce texto",result:"Tu resultado aparecerá aquí.",download:"Descargar PNG",words:"Número de palabras",format:"Formatear",minify:"Minimizar",original:"Original",output:"Formato de salida",quality:"Calidad",width:"Ancho máximo",start:"Iniciar",pause:"Pausar",reset:"Reiniciar",lap:"Vuelta",created:"Created by JIGAR SOLANKI",noFav:"Aún no hay favoritos.",invalid:"Entrada no válida",theme:"Tema"},
+fr:{menu:"MENU PRINCIPAL",dashboard:"⌂ Tableau de bord",favorites:"☆ Favoris",security:"🛡 Centre de sécurité",about:"ⓘ À propos",quick:"ACCÈS RAPIDE",password:"🔐 Générateur de mots de passe",qr:"▦ Générateur QR",image:"🖼 Compresseur d’images",json:"{} Formateur JSON",privacy:"Votre confidentialité compte. La plupart des outils fonctionnent localement.",hero:'Des outils puissants.<br><span class="gradient">Un univers bleu.</span>',intro:"Des outils premium pour les mots de passe, la sécurité, le texte, les images et la productivité.",explore:"Explorer les outils ↓",useful:"Outils utiles",edition:"Édition premium",local:"Confidentialité d’abord",exploreTitle:"Explorer les outils",choose:"Choisissez un outil pour commencer",search:"Rechercher des outils...",generate:"Générer",copy:"Copier",length:"Longueur du mot de passe",upper:"Majuscules",lower:"Minuscules",numbers:"Nombres",symbols:"Symboles",enter:"Saisir le texte",result:"Votre résultat apparaîtra ici.",download:"Télécharger PNG",words:"Nombre de mots",format:"Formater",minify:"Minifier",original:"Original",output:"Format de sortie",quality:"Qualité",width:"Largeur maximale",start:"Démarrer",pause:"Pause",reset:"Réinitialiser",lap:"Tour",created:"Created by JIGAR SOLANKI",noFav:"Aucun favori pour le moment.",invalid:"Entrée invalide",theme:"Thème"},
+ar:{menu:"القائمة الرئيسية",dashboard:"⌂ لوحة التحكم",favorites:"☆ المفضلة",security:"🛡 مركز الأمان",about:"ⓘ حول",quick:"وصول سريع",password:"🔐 إنشاء كلمة مرور",qr:"▦ إنشاء QR",image:"🖼 ضغط الصور",json:"{} تنسيق JSON",privacy:"خصوصيتك مهمة. تعمل معظم الأدوات محلياً في المتصفح.",hero:'أدوات قوية.<br><span class="gradient">عالم أزرق واحد.</span>',intro:"مجموعة مميزة من أدوات كلمات المرور والأمان والنصوص والصور والإنتاجية.",explore:"استكشف الأدوات ↓",useful:"أدوات مفيدة",edition:"الإصدار المميز",local:"الخصوصية أولاً",exploreTitle:"استكشف الأدوات",choose:"اختر أداة للبدء",search:"ابحث عن الأدوات...",generate:"إنشاء",copy:"نسخ",length:"طول كلمة المرور",upper:"أحرف كبيرة",lower:"أحرف صغيرة",numbers:"أرقام",symbols:"رموز",enter:"أدخل النص",result:"ستظهر النتيجة هنا.",download:"تنزيل PNG",words:"عدد الكلمات",format:"تنسيق",minify:"تصغير",original:"الأصل",output:"تنسيق الإخراج",quality:"الجودة",width:"العرض الأقصى",start:"ابدأ",pause:"إيقاف مؤقت",reset:"إعادة ضبط",lap:"لفة",created:"Created by JIGAR SOLANKI",noFav:"لا توجد مفضلات بعد.",invalid:"إدخال غير صالح",theme:"السمة"}
+};
 const tools=[
-{id:'password',icon:'🔐',name:'Password Generator',desc:'Create strong random passwords'},
-{id:'strength',icon:'🛡️',name:'Password Strength',desc:'Check password strength locally'},
-{id:'custom',icon:'⚙️',name:'Custom Password',desc:'Build a password your way'},
-{id:'history',icon:'🕘',name:'Password History',desc:'Temporary generated password history'},
-{id:'qr',icon:'▦',name:'QR Code Generator',desc:'Create and download QR codes'},
-{id:'pin',icon:'🔢',name:'PIN Generator',desc:'Generate random PIN numbers'},
-{id:'passphrase',icon:'🔑',name:'Passphrase Generator',desc:'Generate memorable word combinations'},
-{id:'text',icon:'📝',name:'Text Studio',desc:'Count, transform and edit text'},
-{id:'image',icon:'🖼️',name:'Image Compressor',desc:'Resize and compress images locally'},
-{id:'base64',icon:'🔁',name:'Base64 Encoder',desc:'Encode and decode text'},
-{id:'url',icon:'🔗',name:'URL Encoder',desc:'Encode and decode URL text'},
-{id:'json',icon:'{}',name:'JSON Formatter',desc:'Format and validate JSON'},
-{id:'sha',icon:'#️⃣',name:'SHA-256 Hash',desc:'Generate a SHA-256 hash'},
-{id:'random',icon:'🎲',name:'Random Number',desc:'Generate random numbers'},
-{id:'calc',icon:'🧮',name:'Calculator',desc:'Basic arithmetic calculator'},
-{id:'stopwatch',icon:'⏱️',name:'Stopwatch',desc:'Simple stopwatch with lap timer'},
-{id:'security',icon:'🛡️',name:'Security Center',desc:'Learn safer password habits'},
-{id:'about',icon:'💠',name:'About BlueToPassword',desc:'About this project and its creator'}
+['password','🔐','Password Generator','Create strong random passwords'],
+['strength','🛡️','Password Strength','Check password strength locally'],
+['custom','⚙️','Custom Password','Build a password your way'],
+['history','🕘','Password History','Temporary generated password history'],
+['qr','▦','QR Code Generator','Create and download QR codes'],
+['pin','🔢','PIN Generator','Generate random PIN numbers'],
+['passphrase','🔑','Passphrase Generator','Generate memorable word combinations'],
+['text','📝','Text Studio','Count and transform text'],
+['image','🖼️','Image Compressor','Resize and compress images locally'],
+['base64','🔁','Base64 Encoder','Encode and decode text'],
+['url','🔗','URL Encoder','Encode and decode URL text'],
+['json','{}','JSON Formatter','Format and validate JSON'],
+['sha','#️⃣','SHA-256 Hash','Generate a SHA-256 hash'],
+['random','🎲','Random Number','Generate random numbers'],
+['calc','🧮','Calculator','Basic arithmetic calculator'],
+['stopwatch','⏱️','Stopwatch','Simple stopwatch with lap timer'],
+['security','🛡️','Security Center','Learn safer password habits'],
+['about','💠','About BlueToPassword','About this project and its creator']
 ];
-let favorites=JSON.parse(localStorage.getItem('bt_favs')||'[]');
-let history=[];
+let lang='en',favorites=JSON.parse(localStorage.getItem('bt6_favs')||'[]'),history=[];
 let timer=null,elapsed=0,started=0,laps=[];
 const $=id=>document.getElementById(id);
-function showToast(msg){let t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
-function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('bt_theme',document.body.classList.contains('light')?'light':'dark')}
-if(localStorage.getItem('bt_theme')==='light')document.body.classList.add('light');
-function renderCards(list=tools,target='toolsGrid'){
- $(target).innerHTML=list.map(t=>`<button class="tool-card" onclick="openTool('${t.id}')"><div class="tool-icon">${t.icon}</div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join('');
-}
+function tr(k){return words[lang][k]||words.en[k]||k}
+function setLanguage(v){lang=words[v]?v:'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>{let k=e.dataset.t;if(words[lang][k])e.innerHTML=words[lang][k]});$('toolSearch').placeholder=tr('search');renderCards();if(!$('workspace').classList.contains('hidden')){let id=window.currentTool;openTool(id)}}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').style.display='none',2300)}
+function toggleTheme(){document.body.classList.toggle('light');localStorage.setItem('bt6_theme',document.body.classList.contains('light')?'light':'dark')}
+if(localStorage.getItem('bt6_theme')==='light')document.body.classList.add('light');
+function nameTool(t){let key=t[0];if(words[lang][key])return words[lang][key].replace(/^[^ ]+ /,'');return t[2]}
+function renderCards(list=tools,target='toolsGrid'){$(target).innerHTML=list.map(t=>`<button class="tool" onclick="openTool('${t[0]}')"><div class="ico">${t[1]}</div><strong>${nameTool(t)}</strong><small>${t[3]}</small></button>`).join('')}
 renderCards();
-function filterTools(){let q=$('toolSearch').value.toLowerCase();renderCards(tools.filter(t=>(t.name+' '+t.desc).toLowerCase().includes(q)))}
-function goHome(btn){$('home').classList.remove('hidden');$('workspace').classList.add('hidden');$('favoritesPage').classList.add('hidden');setActive(btn)}
-function setActive(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
-function showFavorites(btn){$('home').classList.add('hidden');$('workspace').classList.add('hidden');$('favoritesPage').classList.remove('hidden');setActive(btn);let list=tools.filter(t=>favorites.includes(t.id));$('favoriteList').innerHTML=list.length?list.map(t=>`<button class="tool-card" onclick="openTool('${t.id}')"><div class="tool-icon">${t.icon}</div><strong>${t.name}</strong><small>${t.desc}</small></button>`).join(''):'<p class="smallnote">No favorites yet. Use the ☆ button inside a tool.</p>'}
-function favButton(id){return `<button class="favorite" onclick="toggleFav('${id}')" title="Favorite">☆</button>`}
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('bt_favs',JSON.stringify(favorites));showToast(favorites.includes(id)?'Added to favorites':'Removed from favorites')}
-function openTool(id,btn){
- $('home').classList.add('hidden');$('favoritesPage').classList.add('hidden');$('workspace').classList.remove('hidden');setActive(btn);
- let t=tools.find(x=>x.id===id);if(!t)return;
- let w=$('workspace');w.innerHTML=`${favButton(id)}<h2>${t.icon} ${t.name}</h2><p class="desc">${t.desc}</p><div id="toolContent">${toolHTML(id)}</div>`;
- if(id==='stopwatch')updateWatch();
-}
+function filterTools(){let q=$('toolSearch').value.toLowerCase();renderCards(tools.filter(t=>(t[2]+' '+t[3]).toLowerCase().includes(q)))}
+function active(btn){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+function goHome(btn){$('home').classList.remove('hidden');$('workspace').classList.add('hidden');$('favoritesPage').classList.add('hidden');active(btn)}
+function showFavorites(btn){$('home').classList.add('hidden');$('workspace').classList.add('hidden');$('favoritesPage').classList.remove('hidden');active(btn);let a=tools.filter(t=>favorites.includes(t[0]));$('favoriteList').innerHTML=a.length?a.map(t=>`<button class="tool" onclick="openTool('${t[0]}')"><div class="ico">${t[1]}</div><strong>${nameTool(t)}</strong><small>${t[3]}</small></button>`).join(''):`<p class="small">${tr('noFav')}</p>`}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('bt6_favs',JSON.stringify(favorites));toast('Favorites updated')}
+function openTool(id,btn){window.currentTool=id;$('home').classList.add('hidden');$('favoritesPage').classList.add('hidden');$('workspace').classList.remove('hidden');active(btn);let t=tools.find(x=>x[0]===id);if(!t)return;$('workspace').innerHTML=`<button class="favorite" onclick="toggleFav('${id}')" title="Favorite">☆</button><h2>${t[1]} ${nameTool(t)}</h2><p class="desc">${t[3]}</p><div>${toolHTML(id)}</div>`;if(id==='stopwatch')updateWatch()}
 function toolHTML(id){
 switch(id){
-case'password':return `<div class="field"><label>Password length: <b id="plen">20</b></label><input type="range" min="8" max="64" value="20" oninput="$('plen').textContent=this.value" id="passlen" style="width:100%"></div><div class="checks"><label><input type="checkbox" id="upper" checked> Uppercase</label><label><input type="checkbox" id="lower" checked> Lowercase</label><label><input type="checkbox" id="nums" checked> Numbers</label><label><input type="checkbox" id="syms" checked> Symbols</label></div><button class="btn" onclick="generatePassword()">Generate Password</button><div class="result" id="passout">Your password will appear here.</div><button class="btn secondary" onclick="copyText($('passout').textContent)">Copy</button>`;
-case'strength':return `<div class="field"><label>Enter password to check</label><input type="password" id="checkpass" placeholder="Type a password" oninput="checkStrength()"></div><div class="meter"><span id="strengthbar"></span></div><div class="result" id="strengthout">Strength feedback appears here.</div><p class="smallnote">This is a basic local estimate, not a guarantee of password security. Avoid entering a password you currently use.</p>`;
-case'custom':return `<div class="field"><label>Choose length (8–64)</label><input type="number" id="customlen" value="16" min="8" max="64"></div><div class="field"><label>Characters to include</label><input type="text" id="customchars" value="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*"></div><button class="btn" onclick="customPassword()">Build Password</button><div class="result" id="customout">Your custom password appears here.</div><button class="btn secondary" onclick="copyText($('customout').textContent)">Copy</button>`;
-case'history':return `<p class="smallnote">Passwords generated during this page session appear here. This list is not saved permanently.</p><button class="btn secondary" onclick="history=[];showToast('History cleared');openTool('history')">Clear History</button><div class="result">${history.length?history.map((p,i)=>`<p>${i+1}. ${escapeHTML(p)} <button class="btn secondary" onclick="copyText(${JSON.stringify(p).replace(/</g,'\\u003c')})">Copy</button></p>`).join(''):'No passwords generated in this session.'}</div>`;
-case'qr':return `<div class="field"><label>Text or website URL</label><textarea id="qrtext" placeholder="https://example.com"></textarea></div><button class="btn" onclick="makeQR()">Generate QR Code</button><div id="qrOutput"></div><div><button class="btn secondary" onclick="downloadQR()">Download PNG</button></div><p class="smallnote">QR library loads from an external CDN, so an internet connection is required.</p>`;
-case'pin':return `<div class="field"><label>PIN length</label><select id="pinlen"><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option></select></div><button class="btn" onclick="makePIN()">Generate PIN</button><div class="result" id="pinout">Your PIN appears here.</div><button class="btn secondary" onclick="copyText($('pinout').textContent)">Copy</button>`;
-case'passphrase':return `<div class="field"><label>Number of words</label><select id="wordcount"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div><button class="btn" onclick="makePhrase()">Generate Passphrase</button><div class="result" id="phraseout">Your passphrase appears here.</div><p class="smallnote">Uses a small built-in word list for convenience; it is not a full Diceware implementation.</p>`;
-case'text':return `<div class="field"><label>Your text</label><textarea id="textin" oninput="textStats()" placeholder="Type or paste text here..."></textarea></div><div class="result" id="textstats">Words: 0 · Characters: 0</div><div class="row"><button class="btn" onclick="transformText('upper')">UPPERCASE</button><button class="btn secondary" onclick="transformText('lower')">lowercase</button><button class="btn secondary" onclick="transformText('title')">Title Case</button><button class="btn secondary" onclick="transformText('reverse')">Reverse</button></div><button class="btn secondary" onclick="copyText($('textin').value)">Copy Text</button>`;
-case'image':return `<div class="field"><label>Select an image</label><input type="file" id="imgfile" accept="image/*"></div><div class="row"><div class="field"><label>Output format</label><select id="imgformat"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div><div class="field"><label>Quality (JPEG/WebP)</label><input type="range" id="imgquality" min=".2" max="1" step=".05" value=".8"></div></div><div class="field"><label>Maximum width (px), 0 = original</label><input type="number" id="imgwidth" value="1200" min="0"></div><button class="btn" onclick="compressImage()">Compress & Resize</button><div class="result" id="imgresult">Choose an image to begin.</div><a id="imgdownload" class="btn hidden" download="compressed-image.jpg">Download Image</a><p class="smallnote">Images are processed in your browser. PNG preserves transparency; JPEG does not.</p>`;
-case'base64':return `<div class="field"><label>Input text</label><textarea id="b64in"></textarea></div><div class="row"><button class="btn" onclick="base64('encode')">Encode</button><button class="btn secondary" onclick="base64('decode')">Decode</button></div><div class="result" id="b64out"></div><button class="btn secondary" onclick="copyText($('b64out').textContent)">Copy Result</button>`;
-case'url':return `<div class="field"><label>Input text or URL component</label><textarea id="urlin"></textarea></div><div class="row"><button class="btn" onclick="urlTool('encode')">Encode</button><button class="btn secondary" onclick="urlTool('decode')">Decode</button></div><div class="result" id="urlout"></div><button class="btn secondary" onclick="copyText($('urlout').textContent)">Copy Result</button>`;
-case'json':return `<div class="field"><label>JSON input</label><textarea id="jsonin" placeholder='{"name":"BlueToPassword","version":5}'></textarea></div><div class="row"><button class="btn" onclick="formatJSON(2)">Pretty Format</button><button class="btn secondary" onclick="formatJSON(0)">Minify</button></div><div class="result" id="jsonout">Formatted JSON appears here.</div><button class="btn secondary" onclick="copyText($('jsonout').textContent)">Copy Result</button>`;
-case'sha':return `<div class="field"><label>Text to hash</label><textarea id="shain"></textarea></div><button class="btn" onclick="makeHash()">Generate SHA-256</button><div class="result" id="shaout"></div><button class="btn secondary" onclick="copyText($('shaout').textContent)">Copy Hash</button><p class="smallnote">Hashing is one-way; this is not password encryption.</p>`;
-case'random':return `<div class="row"><div class="field"><label>Minimum</label><input type="number" id="randmin" value="1"></div><div class="field"><label>Maximum</label><input type="number" id="randmax" value="100"></div></div><button class="btn" onclick="makeRandom()">Generate Number</button><div class="result" id="randout"></div>`;
-case'calc':return `<div class="field"><label>Expression (example: 12*(5+3)/2)</label><input type="text" id="calcin" placeholder="Enter calculation"></div><button class="btn" onclick="calculate()">Calculate</button><div class="result" id="calcout"></div><p class="smallnote">Supports + − × ÷, brackets and decimals. No code evaluation is used.</p>`;
-case'stopwatch':return `<div class="result" style="font-size:35px;text-align:center;font-variant-numeric:tabular-nums" id="watch">00:00.00</div><div class="row"><button class="btn" id="watchStart" onclick="startWatch()">Start</button><button class="btn secondary" onclick="pauseWatch()">Pause</button><button class="btn secondary" onclick="resetWatch()">Reset</button><button class="btn secondary" onclick="lapWatch()">Lap</button></div><div class="result" id="laps">Lap times will appear here.</div>`;
-case'security':return `<h3>Smart Security Tips</h3><div class="result"><p>🔐 Use a unique password for every important account.</p><p>🛡️ Turn on two-factor authentication where available.</p><p>🚫 Never share your passwords or verification codes.</p><p>🔎 Check website addresses before entering private information.</p><p>🔄 Update your passwords if you believe an account has been compromised.</p><p>📱 Keep your phone, browser and apps updated.</p></div><p class="smallnote">BlueToPassword does not upload passwords entered into its local password tools. Do not enter real passwords into websites you do not trust.</p>`;
-case'about':return `<div class="hero"><div class="logo">BT</div><h2>BlueToPassword 5.0 Ultimate</h2><p>A blue-themed collection of useful digital tools for everyday productivity and privacy.</p></div><div class="result"><strong>Created by JIGAR SOLANKI</strong><p>Version: 5.0 Ultimate</p><p>Brand: BlueToPassword</p><p>Design: Blue Technology</p></div><p class="smallnote">Some features require a modern browser. QR generation uses a third-party library loaded from a CDN.</p>`;
-default:return '<p>Tool not found.</p>';
-}}
-function secureInt(max){
- if(!Number.isSafeInteger(max)||max<1)throw Error('Invalid random range');
- const range=0x100000000,limit=Math.floor(range/max)*max;
- const a=new Uint32Array(1);let n;do{crypto.getRandomValues(a);n=a[0]}while(n>=limit);
- return n%max;
+case'password':return `<div class="field"><label>${tr('length')}: <b id="plen">20</b></label><input type="range" min="8" max="64" value="20" id="passlen" oninput="$('plen').textContent=this.value" style="width:100%"></div><div class="checks"><label><input type="checkbox" id="upper" checked>${tr('upper')}</label><label><input type="checkbox" id="lower" checked>${tr('lower')}</label><label><input type="checkbox" id="nums" checked>${tr('numbers')}</label><label><input type="checkbox" id="syms" checked>${tr('symbols')}</label></div><button class="btn" onclick="generatePassword()">${tr('generate')}</button><div class="result" id="passout">${tr('result')}</div><button class="btn secondary" onclick="copyText($('passout').textContent)">${tr('copy')}</button>`;
+case'strength':return `<label>Enter password to check</label><input type="password" id="checkpass" oninput="checkStrength()" placeholder="Password"><div class="meter"><span id="strengthbar"></span></div><div class="result" id="strengthout">Strength feedback</div><p class="small">Basic local estimate only. Avoid entering a password you currently use.</p>`;
+case'custom':return `<label>${tr('length')}</label><input type="number" id="customlen" value="16" min="8" max="64"><label>Characters</label><input type="text" id="customchars" value="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*"><button class="btn" onclick="customPassword()">${tr('generate')}</button><div class="result" id="customout">${tr('result')}</div><button class="btn secondary" onclick="copyText($('customout').textContent)">${tr('copy')}</button>`;
+case'history':return `<p class="small">Passwords generated during this page session only.</p><button class="btn secondary" onclick="history=[];openTool('history')">Clear History</button><div class="result">${history.length?history.map((p,i)=>`<p>${i+1}. ${escapeHTML(p)} <button class="btn secondary" onclick="copyText(${JSON.stringify(p)})">${tr('copy')}</button></p>`).join(''):'No passwords generated in this session.'}</div>`;
+case'qr':return `<label>${tr('enter')}</label><textarea id="qrtext" placeholder="https://example.com"></textarea><button class="btn" onclick="makeQR()">${tr('generate')}</button><div id="qrOutput"></div><br><button class="btn secondary" onclick="downloadQR()">${tr('download')}</button><p class="small">QR library requires an internet connection.</p>`;
+case'pin':return `<label>PIN length</label><select id="pinlen"><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option></select><button class="btn" onclick="makePIN()">${tr('generate')}</button><div class="result" id="pinout">${tr('result')}</div><button class="btn secondary" onclick="copyText($('pinout').textContent)">${tr('copy')}</button>`;
+case'passphrase':return `<label>${tr('words')}</label><select id="wordcount"><option>3</option><option selected>4</option><option>5</option><option>6</option></select><button class="btn" onclick="makePhrase()">${tr('generate')}</button><div class="result" id="phraseout">${tr('result')}</div><p class="small">Uses a small convenience word list, not a full Diceware list.</p>`;
+case'text':return `<label>${tr('enter')}</label><textarea id="textin" oninput="textStats()"></textarea><div class="result" id="textstats">Words: 0 · Characters: 0</div><div class="row"><button class="btn" onclick="transformText('upper')">UPPERCASE</button><button class="btn secondary" onclick="transformText('lower')">lowercase</button><button class="btn secondary" onclick="transformText('title')">Title Case</button><button class="btn secondary" onclick="transformText('reverse')">Reverse</button></div><button class="btn secondary" onclick="copyText($('textin').value)">${tr('copy')}</button>`;
+case'image':return `<label>Select image</label><input type="file" id="imgfile" accept="image/*"><div class="row"><div><label>${tr('output')}</label><select id="imgformat"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div><div><label>${tr('quality')}</label><input type="range" id="imgquality" min=".2" max="1" step=".05" value=".8"></div></div><label>${tr('width')} (0 = original)</label><input type="number" id="imgwidth" value="1200" min="0"><button class="btn" onclick="compressImage()">${tr('generate')}</button><div class="result" id="imgresult">Choose an image.</div><a id="imgdownload" class="btn hidden" download="compressed-image.jpg">Download image</a><p class="small">Processed locally. PNG preserves transparency; JPEG does not.</p>`;
+case'base64':return `<label>${tr('enter')}</label><textarea id="b64in"></textarea><button class="btn" onclick="base64('encode')">Encode</button> <button class="btn secondary" onclick="base64('decode')">Decode</button><div class="result" id="b64out"></div><button class="btn secondary" onclick="copyText($('b64out').textContent)">${tr('copy')}</button>`;
+case'url':return `<label>${tr('enter')}</label><textarea id="urlin"></textarea><button class="btn" onclick="urlTool('encode')">Encode</button> <button class="btn secondary" onclick="urlTool('decode')">Decode</button><div class="result" id="urlout"></div><button class="btn secondary" onclick="copyText($('urlout').textContent)">${tr('copy')}</button>`;
+case'json':return `<label>JSON input</label><textarea id="jsonin" placeholder='{"name":"BlueToPassword","version":6}'></textarea><button class="btn" onclick="formatJSON(2)">${tr('format')}</button> <button class="btn secondary" onclick="formatJSON(0)">${tr('minify')}</button><div class="result" id="jsonout">JSON result</div><button class="btn secondary" onclick="copyText($('jsonout').textContent)">${tr('copy')}</button>`;
+case'sha':return `<label>${tr('enter')}</label><textarea id="shain"></textarea><button class="btn" onclick="makeHash()">SHA-256</button><div class="result" id="shaout"></div><button class="btn secondary" onclick="copyText($('shaout').textContent)">${tr('copy')}</button><p class="small">One-way hash, not encryption.</p>`;
+case'random':return `<div class="row"><div><label>Minimum</label><input type="number" id="randmin" value="1"></div><div><label>Maximum</label><input type="number" id="randmax" value="100"></div></div><button class="btn" onclick="makeRandom()">${tr('generate')}</button><div class="result" id="randout"></div>`;
+case'calc':return `<label>Expression (12*(5+3)/2)</label><input type="text" id="calcin"><button class="btn" onclick="calculate()">${tr('generate')}</button><div class="result" id="calcout"></div><p class="small">Supports + - * / and brackets. No eval is used.</p>`;
+case'stopwatch':return `<div class="result" style="font-size:35px;text-align:center" id="watch">00:00.00</div><div class="row"><button class="btn" id="watchStart" onclick="startWatch()">${tr('start')}</button><button class="btn secondary" onclick="pauseWatch()">${tr('pause')}</button><button class="btn secondary" onclick="resetWatch()">${tr('reset')}</button><button class="btn secondary" onclick="lapWatch()">${tr('lap')}</button></div><div class="result" id="laps">Lap times</div>`;
+case'security':return `<h3>Smart Security Tips</h3><div class="result"><p>🔐 Use a unique password for every important account.</p><p>🛡️ Enable two-factor authentication.</p><p>🚫 Never share passwords or verification codes.</p><p>🔎 Check website addresses before entering private information.</p><p>🔄 Update passwords if an account may be compromised.</p><p>📱 Keep your devices and apps updated.</p></div><p class="small">Do not enter real passwords into websites you do not trust.</p>`;
+case'about':return `<div class="hero"><div class="logo">BT</div><h2>BlueToPassword 6.0</h2><p>Premium Global Edition — a collection of useful digital tools.</p></div><div class="result"><strong>Created by JIGAR SOLANKI</strong><p>Version: 6.0 Premium Global</p><p>Design: Blue Technology</p><p>Languages: Gujarati, Hindi, English, Spanish, French and Arabic.</p></div>`;
+default:return 'Tool not found'}
 }
-function randomFrom(s){return s[secureInt(s.length)]}
+function secureInt(max){if(!Number.isSafeInteger(max)||max<1)throw Error('Invalid range');let a=new Uint32Array(1),limit=Math.floor(4294967296/max)*max,n;do{crypto.getRandomValues(a);n=a[0]}while(n>=limit);return n%max}
+function pick(s){return s[secureInt(s.length)]}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=secureInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function generatePassword(){
- let sets=[];if($('upper').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('lower').checked)sets.push('abcdefghijkmnopqrstuvwxyz');if($('nums').checked)sets.push('23456789');if($('syms').checked)sets.push('!@#$%^&*()-_=+');
- let len=+$('passlen').value;if(!sets.length){showToast('Select at least one character type');return}
- if(len<sets.length){showToast('Increase length for selected character types');return}
- let all=sets.join(''),out=sets.map(randomFrom);while(out.length<len)out.push(randomFrom(all));out=shuffle(out).join('');
- $('passout').textContent=out;history.unshift(out);history=history.slice(0,20);
-}
-function customPassword(){let len=+$('customlen').value,chars=$('customchars').value;if(!Number.isInteger(len)||len<8||len>64||!chars){showToast('Enter valid length and characters');return}let p='';for(let i=0;i<len;i++)p+=randomFrom(chars);$('customout').textContent=p;history.unshift(p)}
-function checkStrength(){let p=$('checkpass').value,s=0;if(p.length>=8)s++;if(p.length>=14)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;let names=['Very weak','Weak','Fair','Good','Strong','Very strong'];$('strengthout').textContent=p?names[s]:'Enter a password';$('strengthbar').style.width=(s/5*100)+'%'}
-function makePIN(){let n=+$('pinlen').value,s='';for(let i=0;i<n;i++)s+=secureInt(10);$('pinout').textContent=s}
-const words='amber apple atlas bamboo beacon birch breeze candle canyon cobalt comet coral crystal dawn delta echo ember fern flint forest galaxy garden glacier harbor hazel island jade lantern lemon maple meadow meteor mist moon ocean olive orbit pebble pepper pine planet quartz river rocket saffron silver solar sparrow spring stone summit thunder tiger valley velvet violet willow winter zephyr'.split(' ');
-function makePhrase(){let n=+$('wordcount').value,a=[];for(let i=0;i<n;i++)a.push(randomFrom(words));$('phraseout').textContent=a.join('-')}
-function makeQR(){let text=$('qrtext').value.trim(),out=$('qrOutput');out.innerHTML='';if(!text){showToast('Enter text or a URL');return}if(typeof QRCode==='undefined'){showToast('QR library unavailable. Check internet.');return}new QRCode(out,{text,width:210,height:210,colorDark:'#061126',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H})}
-function downloadQR(){let img=$('qrOutput').querySelector('img'),canvas=$('qrOutput').querySelector('canvas');let url=img?img.src:canvas?canvas.toDataURL('image/png'):null;if(!url){showToast('Generate a QR code first');return}let a=document.createElement('a');a.href=url;a.download='BlueToPassword-QR.png';a.click()}
-function textStats(){let t=$('textin').value;$('textstats').textContent='Words: '+(t.trim()?t.trim().split(/\s+/).length:0)+' · Characters: '+t.length+' · No spaces: '+t.replace(/\s/g,'').length}
-function transformText(type){let e=$('textin'),t=e.value;if(type==='upper')e.value=t.toUpperCase();if(type==='lower')e.value=t.toLowerCase();if(type==='reverse')e.value=[...t].reverse().join('');if(type==='title')e.value=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());textStats()}
-function base64(mode){let t=$('b64in').value;try{$('b64out').textContent=mode==='encode'?btoa(unescape(encodeURIComponent(t))):decodeURIComponent(escape(atob(t.trim())))}catch(e){$('b64out').textContent='Invalid input: '+e.message}}
-function urlTool(mode){try{$('urlout').textContent=mode==='encode'?encodeURIComponent($('urlin').value):decodeURIComponent($('urlin').value)}catch(e){$('urlout').textContent='Invalid encoded text'}}
-function formatJSON(spaces){try{$('jsonout').textContent=JSON.stringify(JSON.parse($('jsonin').value),null,spaces);$('jsonout').style.color='var(--cyan)'}catch(e){$('jsonout').textContent='JSON Error: '+e.message;$('jsonout').style.color='#ff7388'}}
-async function makeHash(){try{let data=new TextEncoder().encode($('shain').value),hash=await crypto.subtle.digest('SHA-256',data);$('shaout').textContent=[...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){$('shaout').textContent='SHA-256 unavailable in this browser context.'}}
-function makeRandom(){let a=Number($('randmin').value),b=Number($('randmax').value);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<a||b-a>4294967295){$('randout').textContent='Enter a valid range.';return}$('randout').textContent=String(a+secureInt(b-a+1))}
-function calculate(){
- let s=$('calcin').value.replace(/\s/g,'');if(!s){$('calcout').textContent='Enter an expression.';return}
- let tokens=s.match(/\d+(?:\.\d+)?|[()+\-*/]/g);if(!tokens||tokens.join('')!==s){$('calcout').textContent='Invalid characters or expression.';return}
- let i=0;
- function expr(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){let op=tokens[i++],n=term();v=op==='+'?v+n:v-n}return v}
- function term(){let v=factor();while(tokens[i]==='*'||tokens[i]==='/'){let op=tokens[i++],n=factor();if(op==='/'&&n===0)throw Error('Cannot divide by zero');v=op==='*'?v*n:v/n}return v}
- function factor(){let t=tokens[i++];if(t==='+')return factor();if(t==='-')return-factor();if(t==='('){let v=expr();if(tokens[i++]!==')')throw Error('Missing closing bracket');return v}if(!t||!/^(\d+\.?\d*|\.\d+)$/.test(t))throw Error('Invalid expression');return Number(t)}
- try{let v=expr();if(i!==tokens.length||!Number.isFinite(v))throw Error('Invalid expression');$('calcout').textContent=String(v)}catch(e){$('calcout').textContent=e.message}
-}
-function copyText(t){if(!t||t==='Your password will appear here.')return; if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>showToast('Copied to clipboard')).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
-function fallbackCopy(t){let x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');showToast('Copied')}catch(e){showToast('Copy not available')}x.remove()}
+function generatePassword(){let sets=[];if($('upper').checked)sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('lower').checked)sets.push('abcdefghijkmnopqrstuvwxyz');if($('nums').checked)sets.push('23456789');if($('syms').checked)sets.push('!@#$%^&*()-_=+');let n=+$('passlen').value;if(!sets.length||n<sets.length){toast('Choose valid character options');return}let all=sets.join(''),a=sets.map(pick);while(a.length<n)a.push(pick(all));let p=shuffle(a).join('');$('passout').textContent=p;history.unshift(p);history=history.slice(0,20)}
+function customPassword(){let n=+$('customlen').value,s=$('customchars').value;if(!Number.isInteger(n)||n<8||n>64||!s){toast('Invalid settings');return}let p='';for(let i=0;i<n;i++)p+=pick(s);$('customout').textContent=p;history.unshift(p)}
+function checkStrength(){let p=$('checkpass').value,n=0;if(p.length>=8)n++;if(p.length>=14)n++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))n++;if(/[0-9]/.test(p))n++;if(/[^A-Za-z0-9]/.test(p))n++;$('strengthout').textContent=p?['Very weak','Weak','Fair','Good','Strong','Very strong'][n]:'Enter a password';$('strengthbar').style.width=(n*20)+'%'}
+const wordlist='amber apple atlas bamboo beacon birch breeze candle canyon cobalt comet coral crystal dawn delta echo ember fern flint forest galaxy garden glacier harbor hazel island jade lantern lemon maple meadow meteor mist moon ocean olive orbit pebble pepper pine planet quartz river rocket saffron silver solar sparrow spring stone summit thunder tiger valley velvet violet willow winter zephyr'.split(' ');
+function makePhrase(){let n=+$('wordcount').value,a=[];for(let i=0;i<n;i++)a.push(pick(wordlist));$('phraseout').textContent=a.join('-')}
+function makePIN(){let s='';for(let i=0;i<+$('pinlen').value;i++)s+=secureInt(10);$('pinout').textContent=s}
+function makeQR(){let s=$('qrtext').value.trim(),o=$('qrOutput');o.innerHTML='';if(!s){toast('Enter text first');return}if(typeof QRCode==='undefined'){toast('QR library unavailable. Check internet.');return}new QRCode(o,{text:s,width:210,height:210,colorDark:'#061329',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H})}
+function downloadQR(){let o=$('qrOutput'),im=o.querySelector('img'),c=o.querySelector('canvas'),u=im?im.src:c?c.toDataURL('image/png'):null;if(!u){toast('Generate QR first');return}let a=document.createElement('a');a.href=u;a.download='BlueToPassword-QR.png';a.click()}
+function textStats(){let s=$('textin').value;$('textstats').textContent='Words: '+(s.trim()?s.trim().split(/\s+/).length:0)+' · Characters: '+s.length}
+function transformText(t){let e=$('textin'),s=e.value;if(t==='upper')e.value=s.toUpperCase();if(t==='lower')e.value=s.toLowerCase();if(t==='reverse')e.value=[...s].reverse().join('');if(t==='title')e.value=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());textStats()}
+function base64(m){try{let s=$('b64in').value;$('b64out').textContent=m==='encode'?btoa(unescape(encodeURIComponent(s))):decodeURIComponent(escape(atob(s.trim())))}catch(e){$('b64out').textContent='Invalid Base64 input'}}
+function urlTool(m){try{$('urlout').textContent=m==='encode'?encodeURIComponent($('urlin').value):decodeURIComponent($('urlin').value)}catch(e){$('urlout').textContent='Invalid encoded text'}}
+function formatJSON(n){try{$('jsonout').textContent=JSON.stringify(JSON.parse($('jsonin').value),null,n)}catch(e){$('jsonout').textContent='JSON Error: '+e.message}}
+async function makeHash(){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('shain').value));$('shaout').textContent=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){$('shaout').textContent='SHA-256 requires a secure browser context.'}}
+function makeRandom(){let a=Number($('randmin').value),b=Number($('randmax').value);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<a||b-a>4294967295){$('randout').textContent='Invalid range';return}$('randout').textContent=a+secureInt(b-a+1)}
+function calculate(){let s=$('calcin').value.replace(/\s/g,''),t=s.match(/\d+(?:\.\d+)?|[()+\-*/]/g);if(!t||t.join('')!==s){$('calcout').textContent='Invalid expression';return}let i=0;function expr(){let v=term();while(t[i]==='+'||t[i]==='-'){let o=t[i++],n=term();v=o==='+'?v+n:v-n}return v}function term(){let v=factor();while(t[i]==='*'||t[i]==='/'){let o=t[i++],n=factor();if(o==='/'&&n===0)throw Error('Division by zero');v=o==='*'?v*n:v/n}return v}function factor(){let x=t[i++];if(x==='+')return factor();if(x==='-')return-factor();if(x==='('){let v=expr();if(t[i++]!==')')throw Error('Missing )');return v}if(!x||! /^\d+(\.\d+)?$/.test(x))throw Error('Invalid number');return Number(x)}try{let v=expr();if(i!==t.length||!Number.isFinite(v))throw Error('Invalid expression');$('calcout').textContent=v}catch(e){$('calcout').textContent=e.message}}
+function copyText(s){if(!s)return;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(()=>toast('Copied')).catch(()=>fallbackCopy(s));else fallbackCopy(s)}
+function fallbackCopy(s){let x=document.createElement('textarea');x.value=s;document.body.appendChild(x);x.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy unavailable')}x.remove()}
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function compressImage(){
- let f=$('imgfile').files[0];if(!f){showToast('Choose an image first');return}
- if(!f.type.startsWith('image/')){showToast('Please select an image');return}
- let url=URL.createObjectURL(f),img=new Image();
- img.onload=()=>{let max=Number($('imgwidth').value);if(!Number.isFinite(max)||max<0){URL.revokeObjectURL(url);showToast('Invalid width');return}
- let w=img.width,h=img.height;if(max>0&&w>max){h=Math.round(h*max/w);w=max}
- let c=document.createElement('canvas');c.width=w;c.height=h;let ctx=c.getContext('2d'),fmt=$('imgformat').value;
- if(fmt==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
- ctx.drawImage(img,0,0,w,h);c.toBlob(blob=>{URL.revokeObjectURL(url);if(!blob){showToast('Image conversion failed');return}
- let out=URL.createObjectURL(blob),a=$('imgdownload');if(window.lastImageURL)URL.revokeObjectURL(window.lastImageURL);window.lastImageURL=out;a.href=out;a.download='BlueToPassword-compressed.'+(fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg');a.classList.remove('hidden');a.textContent='Download '+(blob.size/1024).toFixed(1)+' KB';$('imgresult').textContent=`Original: ${(f.size/1024).toFixed(1)} KB · New: ${(blob.size/1024).toFixed(1)} KB · Dimensions: ${w} × ${h}`},fmt,Number($('imgquality').value))};
- img.onerror=()=>{URL.revokeObjectURL(url);showToast('Could not load image')};img.src=url;
-}
-function formatTime(ms){let m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,cs=Math.floor(ms%1000/10);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(cs).padStart(2,'0')}
-function updateWatch(){let n=elapsed+(timer?Date.now()-started:0);if($('watch'))$('watch').textContent=formatTime(n)}
-function startWatch(){if(timer)return;started=Date.now();timer=setInterval(updateWatch,40);$('watchStart').textContent='Running'}
-function pauseWatch(){if(!timer)return;elapsed+=Date.now()-started;clearInterval(timer);timer=null;updateWatch();if($('watchStart'))$('watchStart').textContent='Resume'}
-function resetWatch(){pauseWatch();elapsed=0;laps=[];updateWatch();if($('laps'))$('laps').textContent='Lap times will appear here.'}
-function lapWatch(){if(!timer){showToast('Start the stopwatch first');return}let n=elapsed+Date.now()-started;laps.push(formatTime(n));$('laps').innerHTML=laps.map((x,i)=>`Lap ${i+1}: ${x}`).join('<br>')}
+async function compressImage(){let f=$('imgfile').files[0];if(!f||!f.type.startsWith('image/')){toast('Choose a valid image');return}let u=URL.createObjectURL(f),im=new Image();im.onload=()=>{let max=Number($('imgwidth').value);if(!Number.isFinite(max)||max<0){URL.revokeObjectURL(u);toast('Invalid width');return}let w=im.width,h=im.height;if(max>0&&w>max){h=Math.round(h*max/w);w=max}let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d'),fmt=$('imgformat').value;if(fmt==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);c.toBlob(b=>{URL.revokeObjectURL(u);if(!b){toast('Conversion failed');return}if(window.oldImgURL)URL.revokeObjectURL(window.oldImgURL);let out=URL.createObjectURL(b);window.oldImgURL=out;let a=$('imgdownload');a.href=out;a.download='BlueToPassword.'+(fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg');a.classList.remove('hidden');a.textContent='Download '+(b.size/1024).toFixed(1)+' KB';$('imgresult').textContent=`Original ${(f.size/1024).toFixed(1)} KB · New ${(b.size/1024).toFixed(1)} KB · ${w} × ${h}`},fmt,Number($('imgquality').value))};im.onerror=()=>{URL.revokeObjectURL(u);toast('Could not load image')};im.src=u}
+function watchTime(n){let m=Math.floor(n/60000),s=Math.floor(n/1000)%60,c=Math.floor(n%1000/10);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(c).padStart(2,'0')}
+function updateWatch(){if($('watch'))$('watch').textContent=watchTime(elapsed+(timer?Date.now()-started:0))}
+function startWatch(){if(timer)return;started=Date.now();timer=setInterval(updateWatch,40)}
+function pauseWatch(){if(!timer)return;elapsed+=Date.now()-started;clearInterval(timer);timer=null;updateWatch()}
+function resetWatch(){pauseWatch();elapsed=0;laps=[];updateWatch();if($('laps'))$('laps').textContent='Lap times'}
+function lapWatch(){if(!timer){toast('Start stopwatch first');return}laps.push(watchTime(elapsed+Date.now()-started));$('laps').innerHTML=laps.map((x,i)=>`Lap ${i+1}: ${x}`).join('<br>')}
 </script>
 </body>
  </html>
