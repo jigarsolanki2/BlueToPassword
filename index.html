@@ -1,132 +1,221 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b16">
-<meta name="description" content="BlueToPassword — a premium collection of privacy-first browser tools.">
+<meta name="description" content="BlueToPassword - Free privacy-first online tools.">
+
 <meta name="google-site-verification" content="KWpA8rfi6zGPtJOf3msTBv-Cxr9IHqOdLiaPWxm0Uew">
-<!-- Google tag (gtag.js) -->
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VS8EX0WKQ"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0VS8EX0WKQ');
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-0VS8EX0WKQ');
 </script>
-<title>BlueToPassword — Premium Toolkit</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<title>BlueToPassword | Mini Toolkit</title>
+
 <style>
-:root{--bg:#070a13;--panel:#101727;--panel2:#151f33;--line:#263550;--ink:#edf4ff;--muted:#91a3bd;--cyan:#4de7ef;--blue:#4b8dff;--violet:#a36bff;--green:#51e0ae;--shadow:0 22px 70px #0006}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body.light{--bg:#f3f7ff;--panel:#fff;--panel2:#edf3fc;--line:#dce5f1;--ink:#17243a;--muted:#64758d;--shadow:0 18px 50px #30476a16}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.side{width:258px;position:fixed;inset:0 auto 0 0;z-index:10;background:var(--panel);border-right:1px solid var(--line);padding:22px 15px;overflow:auto;transition:.25s}
-.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 22px}.brandmark{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));display:grid;place-items:center;color:#07101e;font-size:24px;font-weight:900}.brandname{font-size:17px;font-weight:900}.brandname span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.navlabel{font-size:9px;letter-spacing:1.8px;color:var(--muted);font-weight:800;padding:16px 10px 7px}
-.nav button{width:100%;border:1px solid transparent;background:none;color:var(--muted);padding:10px 12px;border-radius:11px;text-align:left;display:flex;gap:11px;align-items:center;font-size:12px;margin:2px 0;transition:.2s}.nav button i{font-style:normal;width:16px}
-.nav button:hover,.nav button.active{color:var(--ink);background:#4b8dff1c;border-color:#4b8dff35}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
-.main{margin-left:258px;padding:25px clamp(17px,3vw,42px) 20px;max-width:1700px}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:27px}.searchwrap{position:relative;max-width:580px;flex:1}.searchwrap input{padding-left:40px;width:100%}.searchicon{position:absolute;left:14px;top:11px;color:var(--muted)}.topright{margin-left:auto;display:flex;gap:9px}
-input,textarea,select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 13px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}textarea{width:100%;min-height:125px;resize:vertical;line-height:1.55}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650;font-size:12px;transition:.2s}.btn:hover{border-color:var(--cyan)}.primary{border:0;color:#06101b;background:linear-gradient(110deg,var(--cyan),#7e9dff 55%,#b47bff)}
-.hero{padding:clamp(24px,4vw,45px);border:1px solid #4b8dff38;border-radius:24px;background:linear-gradient(115deg,#102a4b,#191d3c 60%,#281a48);box-shadow:var(--shadow);margin-bottom:20px;color:#edf4ff}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#8ff4f6;background:#4de7ef13;border:1px solid #4de7ef30;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:1.7px;font-weight:800}.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
-h1{font-size:clamp(27px,4vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:17px 0 10px}.hero p{max-width:650px;color:#b4c7df;line-height:1.7;font-size:13px}.heroactions{margin-top:22px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px}.statlabel{color:var(--muted);font-size:10px;font-weight:650}.statnum{font-size:27px;font-weight:850;margin-top:8px}
-.section{margin:27px 0}.secthead h2{font-size:16px;margin:0 0 13px}.sub{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.tool{min-height:145px;padding:16px;cursor:pointer;transition:.22s}.tool:hover{transform:translateY(-3px);border-color:#4de7ef70}.tooltop{display:flex;justify-content:space-between;align-items:center}.toolico{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:#4de7ef1e;border:1px solid #7b9cff24;font-size:18px}.fav{border:0;background:none;color:var(--muted);font-size:18px}.fav.on{color:#ffd76a}.tool h3{font-size:12px;margin:14px 0 6px}.tool p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
-.card{padding:20px}.toolpage{max-width:930px}.toolpage>.btn{margin-bottom:22px}.toolpage h1{font-size:28px;margin:0 0 6px}.toolpage .card{padding:22px;margin-top:14px}.field{margin:14px 0}.field label{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-bottom:7px}.field input,.field select{width:100%}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.output{margin-top:14px;padding:14px;border:1px solid var(--line);background:var(--panel2);border-radius:11px;min-height:45px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}.hint{font-size:11px;color:var(--muted);line-height:1.6}.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.switchline{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:12px;color:var(--muted)}input[type=checkbox]{accent-color:#5b9cff}
-.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.swatch{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}.swatchcolor{height:72px}.swatch button{width:100%;border:0;background:none;color:var(--ink);padding:8px 2px;font-size:10px}
-#toast{position:fixed;z-index:50;bottom:22px;right:22px;background:#18263d;color:#fff;border:1px solid #4de7ef55;border-radius:12px;padding:12px 16px;font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}#toast.show{opacity:1;transform:none}
-.footer{text-align:center;padding:35px 8px 18px;color:var(--muted);font-size:10px;line-height:1.8}.mobilemenu{display:none}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:12px}
-@media(max-width:850px){.side{transform:translateX(-105%)}.side.open{transform:none;box-shadow:30px 0 90px #0008}.main{margin-left:0;padding:17px}.mobilemenu{display:block}.stats{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap}.searchwrap{order:3;flex-basis:100%;max-width:none}}
-@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:9px}.row2{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,1fr)}}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080b16;
+ color:#edf4ff;
+}
+header{
+ padding:20px;
+ text-align:center;
+ background:#111a2c;
+ border-bottom:1px solid #263550;
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ color:#4de7ef;
+}
+header p{color:#91a3bd;font-size:13px}
+main{max-width:850px;margin:auto;padding:20px}
+.hero{
+ padding:30px 20px;
+ text-align:center;
+ border-radius:20px;
+ background:linear-gradient(130deg,#102a4b,#281a48);
+ margin-bottom:20px;
+}
+.hero h1{font-size:30px}
+.hero p{color:#b4c7df;line-height:1.6}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:15px;
+}
+.card{
+ background:#101727;
+ border:1px solid #263550;
+ border-radius:16px;
+ padding:20px;
+}
+.card h2{font-size:18px;color:#4de7ef}
+label{display:block;margin:14px 0 7px;color:#91a3bd;font-size:13px}
+input,textarea{
+ width:100%;
+ padding:12px;
+ border-radius:9px;
+ border:1px solid #263550;
+ background:#151f33;
+ color:white;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+ border:0;
+ border-radius:9px;
+ padding:12px 16px;
+ background:linear-gradient(110deg,#4de7ef,#7e9dff);
+ color:#07101e;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:12px;
+}
+.output{
+ margin-top:14px;
+ padding:13px;
+ background:#151f33;
+ border-radius:9px;
+ overflow-wrap:anywhere;
+ min-height:42px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#91a3bd;
+ font-size:12px;
+}
 </style>
 </head>
+
 <body>
-<aside class="side" id="sidebar">
- <div class="brand"><div class="brandmark">B</div><div><div class="brandname">BlueTo<span>Password</span></div><small>PREMIUM TOOLKIT</small></div></div>
- <nav class="nav">
-  <div class="navlabel">WORKSPACE</div>
-  <button data-page="home"><i>◈</i><span data-k="dashboard">Dashboard</span></button>
-  <button data-page="all"><i>▦</i><span data-k="all">All tools</span></button>
-  <button data-page="favorites"><i>☆</i><span data-k="favorites">Favorites</span></button>
-  <button data-page="recent"><i>◷</i><span data-k="recent">Recently used</span></button>
-  <div class="navlabel">COLLECTIONS</div>
-  <button data-cat="Password"><i>♙</i>Password tools</button>
-  <button data-cat="Text"><i>▤</i>Text studio</button>
-  <button data-cat="Image"><i>▧</i>Image studio</button>
-  <button data-cat="Developer"><i>⌘</i>Developer tools</button>
-  <button data-cat="Utility"><i>✧</i>Utilities</button>
-  <div class="navlabel">PERSONAL</div>
-  <button data-page="notes"><i>▣</i><span data-k="notes">Notes</span></button>
-  <button data-page="privacy"><i>◉</i><span data-k="privacy">Privacy center</span></button>
-  <button data-page="backup"><i>⇧</i><span data-k="backup">Backup & restore</span></button>
-  <button data-page="about"><i>ⓘ</i><span data-k="about">About</span></button>
- </nav>
-</aside>
-<main class="main">
- <header class="top">
-  <button class="btn mobilemenu" id="menu" aria-label="Menu">☰</button>
-  <div class="searchwrap"><span class="searchicon">⌕</span><input id="search" aria-label="Search tools"></div>
-  <div class="topright">
-   <select id="language" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select>
-   <button class="btn" id="theme" title="Toggle theme">◐</button>
-  </div>
- </header>
- <div id="view"></div>
- <footer class="footer">BlueToPassword · Created by <b>JIGAR SOLANKI</b><br>Your files are processed in your browser. Nothing is uploaded.</footer>
+
+<header>
+ <div class="logo">BlueToPassword</div>
+ <p>YOUR SIMPLE DIGITAL TOOLKIT</p>
+</header>
+
+<main>
+
+<section class="hero">
+ <h1>Welcome to BlueToPassword</h1>
+ <p>Simple, useful and privacy-first online tools. Your work happens in your browser.</p>
+</section>
+
+<div class="grid">
+
+<section class="card">
+ <h2>🔑 Password Generator</h2>
+
+ <label>Password Length</label>
+ <input type="number" id="length" value="16" min="6" max="64">
+
+ <button onclick="generate()">Generate Password</button>
+
+ <div class="output" id="password">Your password will appear here.</div>
+ <button onclick="copyPassword()">Copy Password</button>
+</section>
+
+<section class="card">
+ <h2>🛡️ Password Checker</h2>
+
+ <label>Enter password</label>
+ <input type="password" id="check" placeholder="Enter password">
+
+ <button onclick="checkPassword()">Check Strength</button>
+
+ <div class="output" id="strength">Result will appear here.</div>
+</section>
+
+<section class="card">
+ <h2>📝 Word Counter</h2>
+
+ <label>Enter your text</label>
+ <textarea id="text" placeholder="Write something here..."></textarea>
+
+ <button onclick="countWords()">Count Words</button>
+
+ <div class="output" id="count">Your result will appear here.</div>
+</section>
+
+</div>
 </main>
-<div id="toast"></div>
+
+<footer>
+ BlueToPassword · Created by <b>JIGAR SOLANKI</b><br>
+ Your data stays in your browser.
+</footer>
+
 <script>
-"use strict";
-const $=s=>document.querySelector(s),view=$("#view"),STORE="btp_toolkit_v2";
-const words={
-en:{dashboard:"Dashboard",all:"All tools",favorites:"Favorites",recent:"Recently used",search:"Search tools...",welcome:"Your digital workspace, upgraded.",desc:"A refined collection of practical tools for passwords, text, images, developers and everyday tasks.",explore:"Explore all tools",quick:"Quick access",popular:"Popular tools",available:"Available tools",used:"Tools opened",saved:"Favorites",recentStat:"Recent tools",notes:"Notes",privacy:"Privacy center",backup:"Backup & restore",about:"About",empty:"Nothing here yet.",copy:"Copy",download:"Download",back:"← Back",enter:"Enter text here..."},
-gu:{dashboard:"ડેશબોર્ડ",all:"બધાં ટૂલ્સ",favorites:"મનપસંદ",recent:"તાજેતરમાં વપરાયેલ",search:"ટૂલ્સ શોધો...",welcome:"તમારી ડિજિટલ જગ્યા, હવે વધુ શાનદાર.",desc:"પાસવર્ડ, ટેક્સ્ટ, ઈમેજ, ડેવલપર અને રોજિંદા કામ માટે ઉપયોગી ટૂલ્સ.",explore:"બધાં ટૂલ્સ જુઓ",quick:"ઝડપી ઍક્સેસ",popular:"લોકપ્રિય ટૂલ્સ",available:"ઉપલબ્ધ ટૂલ્સ",used:"ખોલેલાં ટૂલ્સ",saved:"મનપસંદ",recentStat:"તાજેતરનાં ટૂલ્સ",notes:"નોટ્સ",privacy:"પ્રાઇવસી સેન્ટર",backup:"બેકઅપ અને રિસ્ટોર",about:"વિશે",empty:"હજુ અહીં કંઈ નથી.",copy:"કૉપી",download:"ડાઉનલોડ",back:"← પાછા",enter:"અહીં લખો..."},
-hi:{dashboard:"डैशबोर्ड",all:"सभी टूल",favorites:"पसंदीदा",recent:"हाल ही में उपयोग किए",search:"टूल खोजें...",welcome:"आपका डिजिटल कार्यक्षेत्र, बेहतर बनाया गया।",desc:"पासवर्ड, टेक्स्ट, इमेज और डेवलपर कार्यों के लिए उपयोगी टूल।",explore:"सभी टूल देखें",quick:"त्वरित पहुँच",popular:"लोकप्रिय टूल",available:"उपलब्ध टूल",used:"खोले गए टूल",saved:"पसंदीदा",recentStat:"हाल के टूल",notes:"नोट्स",privacy:"गोपनीयता केंद्र",backup:"बैकअप और रीस्टोर",about:"जानकारी",empty:"अभी कुछ नहीं है।",copy:"कॉपी",download:"डाउनलोड",back:"← वापस",enter:"यहाँ लिखें..."}};
-let S={fav:[],rec:[],note:"",lang:"en",light:false,used:0},cur={p:"home"};
-const load=d=>{if(!d||typeof d!=="object")return;if(Array.isArray(d.fav))S.fav=d.fav.filter(x=>typeof x==="string");if(Array.isArray(d.rec))S.rec=d.rec.filter(x=>typeof x==="string").slice(0,8);if(typeof d.note==="string")S.note=d.note;if(typeof d.lang==="string")S.lang=d.lang;if(typeof d.light==="boolean")S.light=d.light;if(Number.isFinite(d.used))S.used=d.used};
-try{load(JSON.parse(localStorage.getItem(STORE)||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
-const t=k=>(words[S.lang]||words.en)[k]||words.en[k];
-const toast=m=>{const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),1800)};
-const copy=s=>navigator.clipboard.writeText(s).then(()=>toast("✓ "+t("copy")),()=>toast("Copy failed"));
-const dl=(n,b)=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
-const rnd=n=>{const a=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n};
-const hex=async(a,s)=>[...new Uint8Array(await crypto.subtle.digest(a,new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
-// text-in / text-out helper: acts = [[label, fn(text)]]
-function tx(b,acts,hide){
- b.innerHTML=`${hide?"":`<div class="field"><textarea id="i" placeholder="${t("enter")}"></textarea></div>`}<div class="actions">${acts.map((a,i)=>`<button class="btn ${i?"":"primary"}" data-i="${i}">${a[0]}</button>`).join("")}<button class="btn" id="cp">${t("copy")}</button></div><div class="output" id="o"></div>`;
- b.querySelectorAll("[data-i]").forEach(x=>x.onclick=async()=>{try{$("#o").textContent=await acts[x.dataset.i][1](hide?"":$("#i").value)}catch(e){$("#o").textContent="⚠ "+e.message}});
- $("#cp").onclick=()=>copy($("#o").textContent);
+function randomNumber(max){
+ const a=new Uint32Array(1);
+ crypto.getRandomValues(a);
+ return a[0]%max;
 }
-const T=[
-{id:"pw",c:"Password",i:"🔑",n:"Password generator",d:"Strong random passwords, made on your device.",r(b){
- const sets={0:"0123456789",a:"abcdefghijklmnopqrstuvwxyz",A:"ABCDEFGHIJKLMNOPQRSTUVWXYZ","!":"!@#$%^&*()-_=+[]{};:,.?"},nm={0:"0–9",a:"a–z",A:"A–Z","!":"Symbols"};
- b.innerHTML=`<div class="field"><label>Length: <b id="ln">16</b></label><input type="range" id="len" min="6" max="64" value="16"></div>${Object.keys(sets).map(k=>`<label class="switchline"><input type="checkbox" data-s="${k}" checked>${nm[k]}</label>`).join("")}<div class="actions"><button class="btn primary" id="g">Generate</button><button class="btn" id="cp">${t("copy")}</button></div><div class="output" id="o"></div>`;
- const gen=()=>{const on=[...b.querySelectorAll("[data-s]:checked")].map(x=>sets[x.dataset.s]);if(!on.length)return toast("Select at least one type");const n=+$("#len").value,all=on.join("");let p=on.map(s=>s[rnd(s.length)]);while(p.length<n)p.push(all[rnd(all.length)]);for(let i=p.length-1;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}$("#o").textContent=p.slice(0,n).join("")};
- $("#len").oninput=e=>{$("#ln").textContent=e.target.value;gen()};$("#g").onclick=gen;$("#cp").onclick=()=>copy($("#o").textContent);gen()}},
-{id:"st",c:"Password",i:"🛡️",n:"Password strength",d:"Estimate how hard a password is to guess.",r(b){
- b.innerHTML=`<div class="field"><label>Password (checked only in your browser)</label><input id="i" type="password" autocomplete="off"></div><div class="output" id="o">—</div>`;
- $("#i").oninput=e=>{const p=e.target.value;let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=32;const bits=Math.round(p.length*Math.log2(pool||1));$("#o").textContent=p?`Length: ${p.length}\nEntropy: ~${bits} bits\nStrength: ${bits<40?"Weak":bits<60?"Fair":bits<80?"Strong":"Very strong"}`:"—"}}},
-{id:"ct",c:"Text",i:"🔢",n:"Word counter",d:"Words, characters, sentences and reading time.",r(b){tx(b,[["Count",s=>{const w=s.trim()?s.trim().split(/\s+/).length:0;return`Words: ${w}\nCharacters: ${s.length}\nWithout spaces: ${s.replace(/\s/g,"").length}\nSentences: ${(s.match(/[^.!?।]+[.!?।]+/g)||[]).length}\nLines: ${s?s.split("\n").length:0}\nReading time: ~${w?Math.max(1,Math.ceil(w/200)):0} min`}]])}},
-{id:"cs",c:"Text",i:"Aa",n:"Case converter",d:"UPPER, lower, Title and Sentence case.",r(b){tx(b,[["UPPERCASE",s=>s.toUpperCase()],["lowercase",s=>s.toLowerCase()],["Title Case",s=>s.toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase())],["Sentence case",s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu,(m,a,c)=>a+c.toUpperCase())]])}},
-{id:"ln",c:"Text",i:"☰",n:"Line tools",d:"Sort, de-duplicate and clean lists of lines.",r(b){tx(b,[["Sort A–Z",s=>s.split("\n").sort((a,b)=>a.localeCompare(b)).join("\n")],["Remove duplicates",s=>[...new Set(s.split("\n"))].join("\n")],["Remove empty lines",s=>s.split("\n").filter(l=>l.trim()).join("\n")],["Reverse",s=>s.split("\n").reverse().join("\n")]])}},
-{id:"b64",c:"Developer",i:"🧬",n:"Base64",d:"Encode and decode text, including Unicode.",r(b){tx(b,[["Encode",s=>btoa(unescape(encodeURIComponent(s)))],["Decode",s=>decodeURIComponent(escape(atob(s.trim())))]])}},
-{id:"url",c:"Developer",i:"🔗",n:"URL encoder",d:"Encode or decode URL text.",r(b){tx(b,[["Encode",s=>encodeURIComponent(s)],["Decode",s=>decodeURIComponent(s)]])}},
-{id:"json",c:"Developer",i:"{ }",n:"JSON formatter",d:"Format, validate and minify JSON.",r(b){tx(b,[["Format",s=>JSON.stringify(JSON.parse(s),null,2)],["Minify",s=>JSON.stringify(JSON.parse(s))]])}},
-{id:"hash",c:"Developer",i:"#️⃣",n:"Hash generator",d:"SHA-256, SHA-512 and SHA-1 hashes.",r(b){tx(b,[["SHA-256",s=>hex("SHA-256",s)],["SHA-512",s=>hex("SHA-512",s)],["SHA-1",s=>hex("SHA-1",s)]])}},
-{id:"uuid",c:"Developer",i:"🆔",n:"UUID generator",d:"Random version 4 UUIDs.",r(b){tx(b,[["Generate 5 UUIDs",()=>Array.from({length:5},()=>crypto.randomUUID()).join("\n")]],1)}},
-{id:"imc",c:"Image",i:"🗜️",n:"Image compressor",d:"Shrink and resize photos to JPG.",r(b){
- b.innerHTML=`<div class="field"><label>Image</label><input type="file" id="f" accept="image/*"></div><div class="row2"><div class="field"><label>Quality: <b id="q">70</b>%</label><input type="range" id="qs" min="10" max="100" value="70"></div><div class="field"><label>Max width (px)</label><input type="number" id="w" value="1600" min="50"></div></div><div class="actions"><button class="btn primary" id="go">Compress & download</button></div><div class="output" id="o"></div>`;
- $("#qs").oninput=e=>$("#q").textContent=e.target.value;
- $("#go").onclick=()=>{const f=$("#f").files[0];if(!f)return toast("Choose an image first");const im=new Image();im.onload=()=>{const k=Math.min(1,(+$("#w").value||im.width)/im.width),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(bl=>{$("#o").textContent=`${(f.size/1024).toFixed(0)} KB → ${(bl.size/1024).toFixed(0)} KB (${c.width}×${c.height})`;dl("compressed.jpg",bl)},"image/jpeg",$("#qs").value/100)};im.onerror=()=>toast("Could not read image");im.src=URL.createObjectURL(f)}}},
-{id:"i2p",c:"Image",i:"📄",n:"Images to PDF",d:"Combine photos into one PDF, one per page.",r(b){
- b.innerHTML=`<div class="field"><label>Images (select several)</label><input type="file" id="f" accept="image/*" multiple></div><div class="actions"><button class="btn primary" id="go">Create PDF</button></div><div class="output" id="o"></div>`;
- $("#go").onclick=async()=>{const fs=[...$("#f").files];if(!fs.length)return toast("Choose images first");if(!window.jspdf)return toast("PDF library not loaded");const pdf=new jspdf.jsPDF(),W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight();for(let i=0;i<fs.length;i++){const im=await new Promise(ok=>{const m=new Image();m.onload=()=>ok(m);m.src=URL.createObjectURL(fs[i])}),c=document.createElement("canvas");c.width=im.width;c.height=im.height;c.getContext("2d").drawImage(im,0,0);const k=Math.min((W-20)/im.width,(H-20)/im.height);if(i)pdf.addPage();pdf.addImage(c.toDataURL("image/jpeg",.9),"JPEG",10,10,im.width*k,im.height*k)}pdf.save("images.pdf");$("#o").textContent=fs.length+" page(s) ✓"}}},
-{id:"qr",c:"Utility",i:"▣",n:"QR code generator",d:"Turn any text or link into a QR code.",r(b){
- b.innerHTML=`<div class="field"><label>Text or link</label><input id="i" placeholder="https://"></div><div class="actions"><button class="btn primary" id="g">Generate</button><button class="btn" id="d">${t
+
+function generate(){
+ let length=Number(document.getElementById("length").value);
+ if(!Number.isInteger(length)||length<6||length>64){
+  alert("Choose a length between 6 and 64.");
+  return;
+ }
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+ let password="";
+ for(let i=0;i<length;i++){
+  password+=chars[randomNumber(chars.length)];
+ }
+ document.getElementById("password").textContent=password;
+}
+
+function copyPassword(){
+ const value=document.getElementById("password").textContent;
+ if(!value||value.includes("appear here"))return;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(value)
+  .then(()=>alert("Password copied!"))
+  .catch(()=>alert("Copy not available."));
+ }else{
+  alert("Clipboard is not available in this browser.");
+ }
+}
+
+function checkPassword(){
+ const p=document.getElementById("check").value;
+ let score=0;
+ if(p.length>=8)score++;
+ if(p.length>=12)score++;
+ if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;
+ if(/[0-9]/.test(p))score++;
+ if(/[^A-Za-z0-9]/.test(p))score++;
+
+ let result="Weak";
+ if(score>=4)result="Strong";
+ else if(score>=3)result="Medium";
+
+ document.getElementById("strength").textContent=
+ p?"Estimated strength: "+result:"Please enter a password.";
+}
+
+function countWords(){
+ const text=document.getElementById("text").value;
+ const words=text.trim()?text.trim().split(/\s+/).length:0;
+ document.getElementById("count").textContent=
+ "Words: "+words+
+ "\nCharacters: "+text.length+
+ "\nCharacters without spaces: "+text.replace(/\s/g,"").length+
+ "\nLines: "+(text?text.split("\n").length:0);
+}
+</script>
+
+</body>
+</html>
