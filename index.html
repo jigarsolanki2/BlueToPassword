@@ -1,105 +1,99 @@
-<!doctype html>  <html lang="en">  
-<head>  
-<meta charset="utf-8">  
-<meta name="viewport" content="width=device-width,initial-scale=1">  
-<meta name="theme-color" content="#080b16">  
-<meta name="description" content="BlueToPassword — a premium collection of privacy-first browser tools.">  
-<meta name="google-site-verification" content="KWpA8rfi6zGPtJOf3msTBv-Cxr9IHqOdLiaPWxm0Uew">  
-<!-- Google Analytics -->  
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0VS8EX0WKQ"></script>  
-<script>  
-window.dataLayer = window.dataLayer || [];  
-function gtag(){dataLayer.push(arguments);}  
-gtag('js', new Date());  
-gtag('config', 'G-0VS8EX0WKQ');  
-</script>  
-<title>BlueToPassword — Premium Toolkit</title>  
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%233de7f4'/%3E%3Cstop offset='1' stop-color='%23865bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='25' fill='%230b1325'/%3E%3Cpath d='M24 20h30c18 0 27 9 27 23 0 9-5 15-13 18 11 3 17 10 17 20 0 15-11 24-30 24H24z' fill='url(%23g)' transform='translate(0 -10)'/%3E%3C/svg%3E">  
-<link rel="preconnect" href="https://fonts.googleapis.com">  
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">  
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>  
-<style>  
-:root{--bg:#070a13;--panel:#101727;--panel2:#151f33;--line:#263550;--ink:#edf4ff;--muted:#91a3bd;--cyan:#4de7ef;--blue:#4b8dff;--violet:#a36bff;--green:#51e0ae;--shadow:0 22px 70px #0006}  
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}  
-body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.18}  
-body:before{width:460px;height:460px;background:#1469d8;top:-180px;left:18%}body:after{width:400px;height:400px;background:#812acb;right:-170px;bottom:-160px}  
-body.light{--bg:#f3f7ff;--panel:#fff;--panel2:#edf3fc;--line:#dce5f1;--ink:#17243a;--muted:#64758d;--shadow:0 18px 50px #30476a16}  
-button,input,textarea,select{font:inherit}button{cursor:pointer}  
-.shell{display:flex;min-height:100vh}.side{width:258px;position:fixed;inset:0 auto 0 0;z-index:10;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(22px);border-right:1px solid var(--line);padding:22px 15px;overflow:auto;transition:.25s}  
-.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 24px}.brandmark{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));display:grid;place-items:center;color:#07101e;font-size:24px;font-weight:900;box-shadow:0 0 28px #4de7ef44}.brandname{font-size:17px;font-weight:900;letter-spacing:-.6px}.brandname span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}  
-.navlabel{font-size:9px;letter-spacing:1.8px;color:var(--muted);font-weight:800;padding:16px 10px 7px}.nav button{width:100%;border:1px solid transparent;background:none;color:var(--muted);padding:10px 12px;border-radius:11px;text-align:left;display:flex;gap:11px;align-items:center;font-size:12px;margin:2px 0;transition:.2s}.nav button:hover,.nav button.active{color:var(--ink);background:linear-gradient(100deg,#328bff20,#9b62ff16);border-color:#4b8dff35}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}  
-.main{margin-left:258px;width:calc(100% - 258px);padding:25px clamp(17px,3vw,42px) 20px;max-width:1700px}  
-.top{display:flex;align-items:center;gap:12px;margin-bottom:27px}.searchwrap{position:relative;max-width:580px;flex:1}.searchwrap input{padding-left:40px}.searchicon{position:absolute;left:14px;top:12px;color:var(--muted)}.topright{margin-left:auto;display:flex;gap:9px;align-items:center}  
-.control,input,textarea,select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 13px;outline:none}.control:hover{border-color:var(--cyan)}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de7ef12}textarea{width:100%;min-height:125px;resize:vertical;line-height:1.55}  
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650;font-size:12px;transition:.2s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.primary{border:0;color:#06101b;background:linear-gradient(110deg,var(--cyan),#7e9dff 55%,#b47bff);box-shadow:0 7px 22px #4b8dff2b}.soft{background:#4b8dff16;border-color:#4b8dff35;color:var(--cyan)}  
-.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,45px);border:1px solid #4b8dff38;border-radius:24px;background:linear-gradient(115deg,#102a4bdc,#191d3cdd 60%,#281a48dd);box-shadow:var(--shadow);margin-bottom:20px}  
-.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #65dffb20;border-radius:50%;right:-90px;top:-160px;box-shadow:0 0 0 28px #65dffb08,0 0 0 60px #65dffb06}  
-.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#8ff4f6;background:#4de7ef13;border:1px solid #4de7ef30;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:1.7px;font-weight:800}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}  
-h1{font-size:clamp(27px,4vw,43px);line-height:1.12;letter-spacing:-1.8px;margin:17px 0 10px}h1 em{font-style:normal;background:linear-gradient(90deg,#55e7f0,#7ca4ff,#c08aff);color:transparent;background-clip:text}.hero p{max-width:650px;color:#b4c7df;line-height:1.7;font-size:13px}.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}  
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 28px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px}.statlabel{color:var(--muted);font-size:10px;font-weight:650}.statnum{font-size:27px;font-weight:850;margin-top:8px;letter-spacing:-1px}.statnum span{font-size:12px;color:var(--cyan);font-weight:600}  
-.section{margin:27px 0}.secthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.secthead h2{font-size:16px;margin:0;letter-spacing:-.4px}.sub{font-size:11px;color:var(--muted);margin-top:5px}  
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.tool{position:relative;min-height:145px;padding:16px;cursor:pointer;transition:.22s;overflow:hidden}.tool:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,#4b8dff13,transparent 55%);opacity:0;transition:.2s}.tool:hover{transform:translateY(-3px);border-color:#4de7ef70;box-shadow:0 15px 35px #0003}.tool:hover:before{opacity:1}.tooltop{display:flex;justify-content:space-between;align-items:center;position:relative}.toolico{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4de7ef1e,#a36bff22);border:1px solid #7b9cff24;font-size:18px}.fav{border:0;background:none;color:var(--muted);font-size:18px;padding:2px}.fav.on{color:#ffd76a}.tool h3{font-size:12px;margin:14px 0 6px;position:relative}.tool p{font-size:10px;color:var(--muted);line-height:1.5;margin:0;position:relative}.pill{font-size:9px;border:1px solid var(--line);padding:5px 8px;border-radius:30px;color:var(--muted)}  
-.card{padding:20px}.toolpage{max-width:930px}.toolpage>.btn{margin-bottom:22px}.toolpage h1{font-size:28px}.toolpage .card{padding:22px}.field{margin:14px 0}.field label{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-bottom:7px}.field input,.field select,.field textarea{width:100%}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.output{margin-top:14px;padding:14px;border:1px solid var(--line);background:var(--panel2);border-radius:11px;min-height:45px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}.hint{font-size:10px;color:var(--muted);line-height:1.6}.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.switchline{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:12px;color:var(--muted)}input[type=checkbox]{width:auto;accent-color:#5b9cff}  
-.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.swatch{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}.swatchcolor{height:72px}.swatch button{width:100%;border:0;background:none;color:var(--ink);padding:8px 2px;font-size:10px}  
-#toast{position:fixed;z-index:50;bottom:22px;right:22px;background:#18263d;color:white;border:1px solid #4de7ef55;border-radius:12px;padding:12px 16px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}#toast.show{opacity:1;transform:none}  
-.footer{text-align:center;padding:35px 8px 18px;color:var(--muted);font-size:10px;line-height:1.8}.mobilemenu{display:none}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:12px}  
-@media(max-width:850px){.side{transform:translateX(-105%)}.side.open{transform:none;box-shadow:30px 0 90px #0008}.main{margin-left:0;width:100%;padding:17px}.mobilemenu{display:block}.stats{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap}.searchwrap{order:3;flex-basis:100%;max-width:none}.topright{margin-left:auto}}  
-@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool{padding:12px;min-height:145px}.tool h3{font-size:11px}.tool p{font-size:9px}.row2{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,1fr)}.hero{padding:23px}.hero p{font-size:11px}}  
-</style>  
-</head>  
-<body>  
-<div class="shell">  
-<aside class="side" id="sidebar">  
- <div class="brand"><div class="brandmark">B</div><div><div class="brandname">BlueTo<span>Password</span></div><small>PREMIUM TOOLKIT</small></div></div>  
- <nav class="nav" id="nav">  
-  <div class="navlabel">WORKSPACE</div>  
-  <button class="active" data-page="home">◈ &nbsp;Dashboard</button>  
-  <button data-page="all">▦ &nbsp;All tools</button>  
-  <button data-page="favorites">☆ &nbsp;Favorites</button>  
-  <button data-page="recent">◷ &nbsp;Recently used</button>  
-  <div class="navlabel">COLLECTIONS</div>  
-  <button data-cat="Password">♙ &nbsp;Password tools</button>  
-  <button data-cat="Text">▤ &nbsp;Text studio</button>  
-  <button data-cat="Image">▧ &nbsp;Image studio</button>  
-  <button data-cat="Developer">⌘ &nbsp;Developer tools</button>  
-  <button data-cat="Utility">✧ &nbsp;Utilities</button>  
-  <div class="navlabel">PERSONAL</div>  
-  <button data-page="notes">▣ &nbsp;Notes & scratchpad</button>  
-  <button data-page="privacy">◉ &nbsp;Privacy center</button>  
-  <button data-page="backup">⇧ &nbsp;Backup & restore</button>  
-  <button data-page="about">ⓘ &nbsp;About</button>  
- </nav>  
-</aside>  
-<main class="main">  
- <header class="top">  
-  <button class="btn mobilemenu" id="menu">☰</button>  
-  <div class="searchwrap"><span class="searchicon">⌕</span><input id="search" placeholder="Search tools, features..." aria-label="Search tools"></div>  
-  <div class="topright">  
-   <select class="control" id="language" aria-label="Language">  
-    <option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option>  
-   </select>  
-   <button class="btn" id="theme" title="Toggle theme">◐</button>  
-  </div>  
- </header>  
- <div id="view"></div>  
- <footer class="footer">BlueToPassword · Created by <b>JIGAR SOLANKI</b><br>Built for useful everyday work. Your files are processed in your browser where possible.</footer>  
-</main>  
-</div>  
-<div id="toast"></div>  
-<script>  
-"use strict";  
-const $=s=>document.querySelector(s), view=$("#view"), STORE="btp_premium_2026";  
-const words={  
- en:{dashboard:"Dashboard",all:"All tools",favorites:"Favorites",recent:"Recently used",search:"Search tools, features...",welcome:"Your digital workspace, upgraded.",desc:"A refined collection of practical tools for passwords, text, images, developers and everyday tasks.",explore:"Explore all tools",quick:"Quick access",popular:"Popular tools",available:"Available tools",used:"Tools opened",saved:"Favorites",recentStat:"Recent tools",notes:"Notes & scratchpad",privacy:"Privacy center",backup:"Backup & restore",about:"About",empty:"Nothing here yet.",run:"Run tool",copy:"Copy",download:"Download",back:"← Back",save:"Save",clear:"Clear",result:"Result",enter:"Enter text here..."},  
- gu:{dashboard:"ડેશબોર્ડ",all:"બધાં ટૂલ્સ",favorites:"મનપસંદ",recent:"તાજેતરમાં વપરાયેલ",search:"ટૂલ્સ શોધો...",welcome:"તમારી ડિજિટલ જગ્યા, હવે વધુ શાનદાર.",desc:"પાસવર્ડ, ટેક્સ્ટ, ઈમેજ, ડેવલપર અને રોજિંદા કામ માટે ઉપયોગી ટૂલ્સ.",explore:"બધાં ટૂલ્સ જુઓ",quick:"ઝડપી ઍક્સેસ",popular:"લોકપ્રિય ટૂલ્સ",available:"ઉપલબ્ધ ટૂલ્સ",used:"ખોલેલાં ટૂલ્સ",saved:"મનપસંદ",recentStat:"તાજેતરનાં ટૂલ્સ",notes:"નોટ્સ અને સ્ક્રેચપેડ",privacy:"પ્રાઇવસી સેન્ટર",backup:"બેકઅપ અને રિસ્ટોર",about:"વિશે",empty:"હજુ અહીં કંઈ નથી.",run:"ચાલુ કરો",copy:"કૉપી",download:"ડાઉનલોડ",back:"← પાછા",save:"સાચવો",clear:"સાફ કરો",result:"પરિણામ",enter:"અહીં લખો..."},  
- hi:{dashboard:"डैशबोर्ड",all:"सभी टूल",favorites:"पसंदीदा",recent:"हाल ही में उपयोग किए",search:"टूल खोजें...",welcome:"आपका डिजिटल कार्यक्षेत्र, बेहतर बनाया गया।",desc:"पासवर्ड, टेक्स्ट, इमेज और डेवलपर कार्यों के लिए उपयोगी टूल।",explore:"सभी टूल देखें",quick:"त्वरित पहुँच",popular:"लोकप्रिय टूल",available:"उपलब्ध टूल",used:"खोले गए टूल",saved:"पसंदीदा",recentStat:"हाल के टूल",notes:"नोट्स",privacy:"गोपनीयता केंद्र",backup:"बैकअप और रीस्टोर",about:"जानकारी",empty:"अभी कुछ नहीं है।",run:"चलाएँ",copy:"कॉपी",download:"डाउनलोड",back:"← वापस",save:"सहेजें",clear:"साफ़ करें",result:"परिणाम",enter:"यहाँ लिखें..."},  
- es:{dashboard:"Panel",all:"Todas las herramientas",favorites:"Favoritos",recent:"Usadas recientemente",search:"Buscar herramientas...",welcome:"Tu espacio digital, mejorado.",desc:"Herramientas prácticas para contraseñas, texto, imágenes y desarrollo.",explore:"Ver herramientas",quick:"Acceso rápido",popular:"Herramientas populares",available:"Herramientas",used:"Herramientas abiertas",saved:"Favoritos",recentStat:"Recientes",notes:"Notas",privacy:"Privacidad",backup:"Copia y restauración",about:"Acerca de",empty:"Todavía no hay nada.",run:"Ejecutar",copy:"Copiar",download:"Descargar",back:"← Volver",save:"Guardar",clear:"Borrar",result:"Resultado",enter:"Escribe aquí..."},  
- fr:{dashboard:"Tableau de bord",all:"Tous les outils",favorites:"Favoris",recent:"Récemment utilisés",search:"Rechercher des outils...",welcome:"Votre espace numérique amélioré.",desc:"Des outils pratiques pour les mots de passe, le texte, les images et le développement.",explore:"Voir les outils",quick:"Accès rapide",popular:"Outils populaires",available:"Outils disponibles",used:"Outils ouverts",saved:"Favoris",recentStat:"Récents",notes:"Notes",privacy:"Confidentialité",backup:"Sauvegarde et restauration",about:"À propos",empty:"Rien pour le moment.",run:"Exécuter",copy:"Copier",download:"Télécharger",back:"← Retour",save:"Enregistrer",clear:"Effacer",result:"Résultat",enter:"Saisissez ici..."},  
- de:{dashboard:"Übersicht",all:"Alle Werkzeuge",favorites:"Favoriten",recent:"Zuletzt verwendet",search:"Werkzeuge suchen...",welcome:"Ihr digitaler Arbeitsbereich – neu gestaltet.",desc:"Praktische Tools für Passwörter, Text, Bilder und Entwicklung.",explore:"Alle Tools ansehen",quick:"Schnellzugriff",popular:"Beliebte Tools",available:"Verfügbare Tools",used:"Geöffnete Tools",saved:"Favoriten",recentStat:"Zuletzt",notes:"Notizen",privacy:"Datenschutz",backup:"Sicherung und Wiederherstellung",about:"Über uns",empty:"Noch nichts vorhanden.",run:"Starten",copy:"Kopieren",download:"Herunterladen",back:"← Zurück",save:"Speichern",clear:"Löschen",result:"Ergebnis",enter:"Hier eingeben..."},  
- pt:{dashboard:"Painel",all:"Todas as ferramentas",favorites:"Favoritos",recent:"Usados recentemente",search:"Pesquisar ferramentas...",welcome:"Seu espaço digital, renovado.",desc:"Ferramentas úteis para senhas, texto, imagens e desenvolvimento.",explore:"Ver ferramentas",quick:"Acesso rápido",popular:"Ferramentas populares",available:"Ferramentas disponíveis",used:"Ferramentas abertas",saved:"Favoritos",recentStat:"Recentes",notes:"Notas",privacy:"Privacidade",backup:"Backup e restauração",about:"Sobre",empty:"Nada por aqui ainda.",run:"Executar",copy:"Copiar",download:"Baixar",back:"← Voltar",save:"Salvar",clear:"Limpar",result:"Resultado",enter:"Digite aqui..."},  
- it:{dashboard:"Pannello",all:"Tutti gli strumenti",favorites:"Preferiti",recent:"Usati di recente",search:"Cerca strumenti...",welcome:"Il tuo spazio digitale, migliorato.",desc:"Strumenti pratici per password, testo, immagini e sviluppo.",explore:"Esplora strumenti",quick:"Accesso rapido",popular:"Strumenti popolari",available:"Strumenti disponibili",used:"Strumenti aperti",saved:"Preferiti",recentStat:"Recenti",notes:"Note",privacy:"Privacy",backup:"Backup e ripristino",about:"Informazioni",empty:"Ancora niente.",run:"Avvia",copy:"Copia",download:"Scarica",back:"← Indietro",save:"Salva",clear:"Cancella",result:"Risultato",enter:"Scrivi qui..."},  
- ar:{dashboard:"لوحة التحكم",all:"كل الأدوات",favorites:"المفضلة",recent:"المستخدمة مؤخرًا",search:"ابحث عن الأدوات...",welcome:"مساحتك الرقمية، بشكل أفضل.",desc:"أدوات عملية لكلمات المرور والنصوص والصور والتطوير.",explore:"استكشاف الأدوات",quick:"وصول سريع",popular:"أدوات شائعة",available:"الأدوات المتاحة",used:"الأدوات المفتوحة",saved:"المفضلة",recentStat:"الأخيرة",notes:"ملاحظات",privacy:"الخصوصية",backup:"نسخ احتياطي واستعادة",about:"حول",empty:"لا يوجد شيء بعد.",run:"تشغيل",copy:"نسخ",download:"تنزيل",back:"← رجوع",save:"حفظ",clear:"مسح",result:"النتيجة",enter:"اكتب هنا..."},  
- ur:{dashboard:"ڈیش بورڈ",all:"تمام ٹولز",favorites:"پسندیدہ",recent:"حالیہ استعمال",search:"ٹولز تلاش کریں...",welcome:"آپ کی ڈیجیٹل ورک اسپیس، بہتر انداز میں۔",desc:"پاس ورڈ، متن، تصاویر اور ڈیولپمنٹ کے مفید ٹولز۔",explore:"تمام ٹولز دیکھیں",quick:"فوری رسائی",popular:"مقبول ٹولز",available:"دستیاب ٹولز",used:"کھولے گئے ٹولز",saved:"پسندیدہ",recentStat:"حالیہ",notes:"نوٹس",privacy:"رازداری",backup:"بیک اپ اور بحالی",about:"تعارف",empty:"ابھی کچھ نہیں۔",run:"چلائیں",copy:"کاپی",download:"ڈاؤن لوڈ",back:"← واپس",save:"محفوظ کریں",clear:"صاف کریں",result:"نتیجہ",enter:"یہاں لکھیں..."},  
- ru:{dashboard:"Панель",all:"Все инструменты",favorites:"Избранное",recent:"Недавние",search:"Поиск инструментов...",welcome:"Ваше цифровое пространство стало лучше.",desc:"Полезные инструменты для паролей, текста, изображений и разработки.",explore:"Все инструменты",quick:"Быстрый доступ",popular:"Популярные инструменты",available:"Инструменты",used:"Открыто инструментов",saved:"Избранное",recentStat:"Недавние",notes:"Заметки",privacy:"Конфиденциальность",backup:"Резервная копия",about:"О проекте",empty:"Пока ничего нет.",run:"Запустить",copy:"Копировать",download:"Скачать",back:"← Назад",save:"Сохранить",clear:"Очистить",result:"Результат",enter:"Введите текст..."},  
- ja:{dashboard:"ダッシュボード",all:"すべてのツール",favorites:"お気に入り",recent:"最近使用",search:"ツールを検索...",welcome:"デジタルワークスペースをアップグレード。",desc:"パスワード、テキスト、画像、開発向けの便利なツール。",explore:"すべてのツール",quick
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="BlueToPassword — a premium collection of privacy-first browser tools.">
+<meta name="google-site-verification" content="KWpA8rfi6zGPtJOf3msTBv-Cxr9IHqOdLiaPWxm0Uew">
+<title>BlueToPassword — Premium Toolkit</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%233de7f4'/%3E%3Cstop offset='1' stop-color='%23865bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='25' fill='%230b1325'/%3E%3Cpath d='M24 20h30c18 0 27 9 27 23 0 9-5 15-13 18 11 3 17 10 17 20 0 15-11 24-30 24H24z' fill='url(%23g)' transform='translate(0 -10)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#070a13;--panel:#101727;--panel2:#151f33;--line:#263550;--ink:#edf4ff;--muted:#91a3bd;--cyan:#4de7ef;--blue:#4b8dff;--violet:#a36bff;--green:#51e0ae;--shadow:0 22px 70px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.18}
+body:before{width:460px;height:460px;background:#1469d8;top:-180px;left:18%}body:after{width:400px;height:400px;background:#812acb;right:-170px;bottom:-160px}
+body.light{--bg:#f3f7ff;--panel:#fff;--panel2:#edf3fc;--line:#dce5f1;--ink:#17243a;--muted:#64758d;--shadow:0 18px 50px #30476a16}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{display:flex;min-height:100vh}.side{width:258px;position:fixed;inset:0 auto 0 0;z-index:10;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(22px);border-right:1px solid var(--line);padding:22px 15px;overflow:auto;transition:.25s}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 24px}.brandmark{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--violet));display:grid;place-items:center;color:#07101e;font-size:24px;font-weight:900;box-shadow:0 0 28px #4de7ef44}.brandname{font-size:17px;font-weight:900;letter-spacing:-.6px}.brandname span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
+.navlabel{font-size:9px;letter-spacing:1.8px;color:var(--muted);font-weight:800;padding:16px 10px 7px}.nav button{width:100%;border:1px solid transparent;background:none;color:var(--muted);padding:10px 12px;border-radius:11px;text-align:left;display:flex;gap:11px;align-items:center;font-size:12px;margin:2px 0;transition:.2s}.nav button:hover,.nav button.active{color:var(--ink);background:linear-gradient(100deg,#328bff20,#9b62ff16);border-color:#4b8dff35}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
+.main{margin-left:258px;width:calc(100% - 258px);padding:25px clamp(17px,3vw,42px) 20px;max-width:1700px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:27px}.searchwrap{position:relative;max-width:580px;flex:1}.searchwrap input{padding-left:40px}.searchicon{position:absolute;left:14px;top:12px;color:var(--muted)}.topright{margin-left:auto;display:flex;gap:9px;align-items:center}
+.control,input,textarea,select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 13px;outline:none}.control:hover{border-color:var(--cyan)}input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #4de7ef12}textarea{width:100%;min-height:125px;resize:vertical;line-height:1.55}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650;font-size:12px;transition:.2s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.primary{border:0;color:#06101b;background:linear-gradient(110deg,var(--cyan),#7e9dff 55%,#b47bff);box-shadow:0 7px 22px #4b8dff2b}.soft{background:#4b8dff16;border-color:#4b8dff35;color:var(--cyan)}
+.hero{position:relative;overflow:hidden;padding:clamp(24px,4vw,45px);border:1px solid #4b8dff38;border-radius:24px;background:linear-gradient(115deg,#102a4bdc,#191d3cdd 60%,#281a48dd);box-shadow:var(--shadow);margin-bottom:20px}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #65dffb20;border-radius:50%;right:-90px;top:-160px;box-shadow:0 0 0 28px #65dffb08,0 0 0 60px #65dffb06}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#8ff4f6;background:#4de7ef13;border:1px solid #4de7ef30;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:1.7px;font-weight:800}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(27px,4vw,43px);line-height:1.12;letter-spacing:-1.8px;margin:17px 0 10px}h1 em{font-style:normal;background:linear-gradient(90deg,#55e7f0,#7ca4ff,#c08aff);color:transparent;background-clip:text}.hero p{max-width:650px;color:#b4c7df;line-height:1.7;font-size:13px}.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 28px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px}.statlabel{color:var(--muted);font-size:10px;font-weight:650}.statnum{font-size:27px;font-weight:850;margin-top:8px;letter-spacing:-1px}.statnum span{font-size:12px;color:var(--cyan);font-weight:600}
+.section{margin:27px 0}.secthead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.secthead h2{font-size:16px;margin:0;letter-spacing:-.4px}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.tool{position:relative;min-height:145px;padding:16px;cursor:pointer;transition:.22s;overflow:hidden}.tool:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,#4b8dff13,transparent 55%);opacity:0;transition:.2s}.tool:hover{transform:translateY(-3px);border-color:#4de7ef70;box-shadow:0 15px 35px #0003}.tool:hover:before{opacity:1}.tooltop{display:flex;justify-content:space-between;align-items:center;position:relative}.toolico{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#4de7ef1e,#a36bff22);border:1px solid #7b9cff24;font-size:18px}.fav{border:0;background:none;color:var(--muted);font-size:18px;padding:2px}.fav.on{color:#ffd76a}.tool h3{font-size:12px;margin:14px 0 6px;position:relative}.tool p{font-size:10px;color:var(--muted);line-height:1.5;margin:0;position:relative}.pill{font-size:9px;border:1px solid var(--line);padding:5px 8px;border-radius:30px;color:var(--muted)}
+.card{padding:20px}.toolpage{max-width:930px}.toolpage>.btn{margin-bottom:22px}.toolpage h1{font-size:28px}.toolpage .card{padding:22px}.field{margin:14px 0}.field label{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-bottom:7px}.field input,.field select,.field textarea{width:100%}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.output{margin-top:14px;padding:14px;border:1px solid var(--line);background:var(--panel2);border-radius:11px;min-height:45px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}.hint{font-size:10px;color:var(--muted);line-height:1.6}.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.switchline{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:12px;color:var(--muted)}input[type=checkbox]{width:auto;accent-color:#5b9cff}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}.swatch{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}.swatchcolor{height:72px}.swatch button{width:100%;border:0;background:none;color:var(--ink);padding:8px 2px;font-size:10px}
+#toast{position:fixed;z-index:50;bottom:22px;right:22px;background:#18263d;color:white;border:1px solid #4de7ef55;border-radius:12px;padding:12px 16px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}#toast.show{opacity:1;transform:none}
+.footer{text-align:center;padding:35px 8px 18px;color:var(--muted);font-size:10px;line-height:1.8}.mobilemenu{display:none}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;font-size:12px}
+@media(max-width:850px){.side{transform:translateX(-105%)}.side.open{transform:none;box-shadow:30px 0 90px #0008}.main{margin-left:0;width:100%;padding:17px}.mobilemenu{display:block}.stats{grid-template-columns:repeat(2,1fr)}.top{flex-wrap:wrap}.searchwrap{order:3;flex-basis:100%;max-width:none}.topright{margin-left:auto}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool{padding:12px;min-height:145px}.tool h3{font-size:11px}.tool p{font-size:9px}.row2{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,1fr)}.hero{padding:23px}.hero p{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side" id="sidebar">
+ <div class="brand"><div class="brandmark">B</div><div><div class="brandname">BlueTo<span>Password</span></div><small>PREMIUM TOOLKIT</small></div></div>
+ <nav class="nav" id="nav">
+  <div class="navlabel">WORKSPACE</div>
+  <button class="active" data-page="home">◈ &nbsp;Dashboard</button>
+  <button data-page="all">▦ &nbsp;All tools</button>
+  <button data-page="favorites">☆ &nbsp;Favorites</button>
+  <button data-page="recent">◷ &nbsp;Recently used</button>
+  <div class="navlabel">COLLECTIONS</div>
+  <button data-cat="Password">♙ &nbsp;Password tools</button>
+  <button data-cat="Text">▤ &nbsp;Text studio</button>
+  <button data-cat="Image">▧ &nbsp;Image studio</button>
+  <button data-cat="Developer">⌘ &nbsp;Developer tools</button>
+  <button data-cat="Utility">✧ &nbsp;Utilities</button>
+  <div class="navlabel">PERSONAL</div>
+  <button data-page="notes">▣ &nbsp;Notes & scratchpad</button>
+  <button data-page="privacy">◉ &nbsp;Privacy center</button>
+  <button data-page="backup">⇧ &nbsp;Backup & restore</button>
+  <button data-page="about">ⓘ &nbsp;About</button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="top">
+  <button class="btn mobilemenu" id="menu">☰</button>
+  <div class="searchwrap"><span class="searchicon">⌕</span><input id="search" placeholder="Search tools, features..." aria-label="Search tools"></div>
+  <div class="topright">
+   <select class="control" id="language" aria-label="Language">
+    <option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option>
+   </select>
+   <button class="btn" id="theme" title="Toggle theme">◐</button>
+  </div>
+ </header>
+ <div id="view"></div>
+ <footer class="footer">BlueToPassword · Created by <b>JIGAR SOLANKI</b><br>Built for useful everyday work. Your files are processed in your browser where possible.</footer>
+</main>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), view=$("#view"), STORE="btp_premium_2026";
+const words={
+ en:{dashboard:"Dashboard",all:"All tools",favorites:"Favorites",recent:"Recently used",search:"Search tools, features...",welcome:"Your digital workspace, upgraded.",desc:"A refined collection of practical tools for passwords, text, images, developers and everyday tasks.",explore:"Explore all tools",quick:"Quick access",popular:"Popular tools",available:"Available tools",used:"Tools opened",saved:"Favorites",recentStat:"Recent tools",notes:"Notes & scratchpad",privacy:"Privacy center",backup:"Backup & restore",about:"About",empty:"Nothing here yet.",run:"Run tool",copy:"Copy",download:"Download",back:"← Back",save:"Save",clear:"Clear",result:"Result",enter:"Enter text here..."},
+ gu:{dashboard:"ડેશબોર્ડ",all:"બધાં ટૂલ્સ",favorites:"મનપસંદ",recent:"તાજેતરમાં વપરાયેલ",search:"ટૂલ્સ શોધો...",welcome:"તમારી ડિજિટલ જગ્યા, હવે વધુ શાનદાર.",desc:"પાસવર્ડ, ટેક્સ્ટ, ઈમેજ, ડેવલપર અને રોજિંદા કામ માટે ઉપયોગી ટૂલ્સ.",explore:"બધાં ટૂલ્સ જુઓ",quick:"ઝડપી ઍક્સેસ",popular:"લોકપ્રિય ટૂલ્સ",available:"ઉપલબ્ધ ટૂલ્સ",used:"ખોલેલાં ટૂલ્સ",saved:"મનપસંદ",recentStat:"તાજેતરનાં ટૂલ્સ",notes:"નોટ્સ અને સ્ક્રેચપેડ",privacy:"પ્રાઇવસી સેન્ટર",backup:"બેકઅપ અને રિસ્ટોર",about:"વિશે",empty:"હજુ અહીં કંઈ નથી.",run:"ચાલુ કરો",copy:"કૉપી",download:"ડાઉનલોડ",back:"← પાછા",save:"સાચવો",clear:"સાફ કરો",result:"પરિણામ",enter:"અહીં લખો..."},
+ hi:{dashboard:"डैशबोर्ड",all:"सभी टूल",favorites:"पसंदीदा",recent:"हाल ही में उपयोग किए",search:"टूल खोजें...",welcome:"आपका डिजिटल कार्यक्षेत्र, बेहतर बनाया गया।",desc:"पासवर्ड, टेक्स्ट, इमेज और डेवलपर कार्यों के लिए उपयोगी टूल।",explore:"सभी टूल देखें",quick:"त्वरित पहुँच",popular:"लोकप्रिय टूल",available:"उपलब्ध टूल",used:"खोले गए टूल",saved:"पसंदीदा",recentStat:"हाल के टूल",notes:"नोट्स",privacy:"गोपनीयता केंद्र",backup:"बैकअप और रीस्टोर",about:"जानकारी",empty:"अभी कुछ नहीं है।",run:"चलाएँ",copy:"कॉपी",download:"डाउनलोड",back:"← वापस",save:"सहेजें",clear:"साफ़ करें",result:"परिणाम",enter:"यहाँ लिखें..."},
+ es:{dashboard:"Panel",all:"Todas las herramientas",favorites:"Favoritos",recent:"Usadas recientemente",search:"Buscar herramientas...",welcome:"Tu espacio digital, mejorado.",desc:"Herramientas prácticas para contraseñas, texto, imágenes y desarrollo.",explore:"Ver herramientas",quick:"Acceso rápido",popular:"Herramientas populares",available:"Herramientas",used:"Herramientas abiertas",saved:"Favoritos",recentStat:"Recientes",notes:"Notas",privacy:"Privacidad",backup:"Copia y restauración",about:"Acerca de",empty:"Todavía no hay nada.",run:"Ejecutar",copy:"Copiar",download:"Descargar",back:"← Volver",save:"Guardar",clear:"Borrar",result:"Resultado",enter:"Escribe aquí..."},
+ fr:{dashboard:"Tableau de bord",all:"Tous les outils",favorites:"Favoris",recent:"Récemment utilisés",search:"Rechercher des outils...",welcome:"Votre espace numérique amélioré.",desc:"Des outils pratiques pour les mots de passe, le texte, les images et le développement.",explore:"Voir les outils",quick:"Accès rapide",popular:"Outils populaires",available:"Outils disponibles",used:"Outils ouverts",saved:"Favoris",recentStat:"Récents",notes:"Notes",privacy:"Confidentialité",backup:"Sauvegarde et restauration",about:"À propos",empty:"Rien pour le moment.",run:"Exécuter",copy:"Copier",download:"Télécharger",back:"← Retour",save:"Enregistrer",clear:"Effacer",result:"Résultat",enter:"Saisissez ici..."},
+ de:{dashboard:"Übersicht",all:"Alle Werkzeuge",favorites:"Favoriten",recent:"Zuletzt verwendet",search:"Werkzeuge suchen...",welcome:"Ihr digitaler Arbeitsbereich – neu gestaltet.",desc:"Praktische Tools für Passwörter, Text, Bilder und Entwicklung.",explore:"Alle Tools ansehen",quick:"Schnellzugriff",popular:"Beliebte Tools",available:"Verfügbare Tools",used:"Geöffnete Tools",saved:"Favoriten",recentStat:"Zuletzt",notes:"Notizen",privacy:"Datenschutz",backup:"Sicherung und Wiederherstellung",about:"Über uns",empty:"Noch nichts vorhanden.",run:"Starten",copy:"Kopieren",download:"Herunterladen",back:"← Zurück",save:"Speichern",clear:"Löschen",result:"Ergebnis",enter:"Hier eingeben..."},
+ pt:{dashboard:"Painel",all:"Todas as ferramentas",favorites:"Favoritos",recent:"Usados recentemente",search:"Pesquisar ferramentas...",welcome:"Seu espaço digital, renovado.",desc:"Ferramentas úteis para senhas, texto, imagens e desenvolvimento.",explore:"Ver ferramentas",quick:"Acesso rápido",popular:"Ferramentas populares",available:"Ferramentas disponíveis",used:"Ferramentas abertas",saved:"Favoritos",recentStat:"Recentes",notes:"Notas",privacy:"Privacidade",backup:"Backup e restauração",about:"Sobre",empty:"Nada por aqui ainda.",run:"Executar",copy:"Copiar",download:"Baixar",back:"← Voltar",save:"Salvar",clear:"Limpar",result:"Resultado",enter:"Digite aqui..."},
+ it:{dashboard:"Pannello",all:"Tutti gli strumenti",favorites:"Preferiti",recent:"Usati di recente",search:"Cerca strumenti...",welcome:"Il tuo spazio digitale, migliorato.",desc:"Strumenti pratici per password, testo, immagini e sviluppo.",explore:"Esplora strumenti",quick:"Accesso rapido",popular:"Strumenti popolari",available:"Strumenti disponibili",used:"Strumenti aperti",saved:"Preferiti",recentStat:"Recenti",notes:"Note",privacy:"Privacy",backup:"Backup e ripristino",about:"Informazioni",empty:"Ancora niente.",run:"Avvia",copy:"Copia",download:"Scarica",back:"← Indietro",save:"Salva",clear:"Cancella",result:"Risultato",enter:"Scrivi qui..."},
+ ar:{dashboard:"لوحة التحكم",all:"كل الأدوات",favorites:"المفضلة",recent:"المستخدمة مؤخرًا",search:"ابحث عن الأدوات...",welcome:"مساحتك الرقمية، بشكل أفضل.",desc:"أدوات عملية لكلمات المرور والنصوص والصور والتطوير.",explore:"استكشاف الأدوات",quick:"وصول سريع",popular:"أدوات شائعة",available:"الأدوات المتاحة",used:"الأدوات المفتوحة",saved:"المفضلة",recentStat:"الأخيرة",notes:"ملاحظات",privacy:"الخصوصية",backup:"نسخ احتياطي واستعادة",about:"حول",empty:"لا يوجد شيء بعد.",run:"تشغيل",copy:"نسخ",download:"تنزيل",back:"← رجوع",save:"حفظ",clear:"مسح",result:"النتيجة",enter:"اكتب هنا..."},
+ ur:{dashboard:"ڈیش بورڈ",all:"تمام ٹولز",favorites:"پسندیدہ",recent:"حالیہ استعمال",search:"ٹولز تلاش کریں...",welcome:"آپ کی ڈیجیٹل ورک اسپیس، بہتر انداز میں۔",desc:"پاس ورڈ، متن، تصاویر اور ڈیولپمنٹ کے مفید ٹولز۔",explore:"تمام ٹولز دیکھیں",quick:"فوری رسائی",popular:"مقبول ٹولز",available:"دستیاب ٹولز",used:"کھولے گئے ٹولز",saved:"پسندیدہ",recentStat:"حالیہ",notes:"نوٹس",privacy:"رازداری",backup:"بیک اپ اور بحالی",about:"تعارف",empty:"ابھی کچھ نہیں۔",run:"چلائیں",copy:"کاپی",download:"ڈاؤن لوڈ",back:"← واپس",save:"محفوظ کریں",clear:"صاف کریں",result:"نتیجہ",enter:"یہاں لکھیں..."},
+ ru:{dashboard:"Панель",all:"Все инструменты",favorites:"Избранное",recent:"Недавние",search:"Поиск инструментов...",welcome:"Ваше цифровое пространство стало лучше.",desc:"Полезные инструменты для паролей, текста, изображений и разработки.",explore:"Все инструменты",quick:"Быстрый доступ",popular:"Популярные инструменты",available:"Инструменты",used:"Открыто инструментов",saved:"Избранное",recentStat:"Недавние",notes:"Заметки",privacy:"Конфиденциальность",backup:"Резервная копия",about:"О проекте",empty:"Пока ничего нет.",run:"Запустить",copy:"Копировать",download:"Скачать",back:"← Назад",save:"Сохранить",clear:"Очистить",result:"Результат",enter:"Введите текст..."},
+ ja:{dashboard:"ダッシュボード",all:"すべてのツール",favorites:"お気に入り",recent:"最近使用",search:"ツールを検索...",welcome:"デジタルワークスペースをアップグレード。",desc:"パスワード、テキスト、画像、開発向けの便利なツール。",explore:"すべてのツール",quick:"クイックアクセス",popular:"人気のツール",available:"利用可能なツール",used:"開いたツール",saved:"お気に入り",recentStat:"最近",notes:"メモ",privacy:"プライバシー",backup:"バックアップと復元",about:"概要",empty:"まだありません。",run:"実行",copy:"コピー",download:"ダウンロード",back:"← 戻る",save:"保存",clear:"消去",result:"結果",enter:"ここに入力..."},
+ zh:{dashboard:"仪表板",all:"所有工具",favorites:"收藏夹",recent:"最近使用",search:"搜索工具...",welcome:"升级您的数字工作空间。",desc:"适用于密码、文本、图像和开发工作的实用工具。",explore:"浏览所有工具",quick:"快速访问",popular:"热门工具",available:"可用工具",used:"已打开工具",saved:"
