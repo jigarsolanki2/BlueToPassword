@@ -1,42 +1,114 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b16">
+
 <meta name="description" content="BlueToPassword — 100+ free online tools: password generator, QR code, image compressor, PDF, unit converters, calculators, text and developer tools. Private, fast and runs in your browser.">
+
 <meta name="keywords" content="free online tools, password generator, qr code generator, image compressor, unit converter, emi calculator, bmi calculator, json formatter, base64, bluetopassword, jigar solanki">
+
 <meta name="author" content="Jigar Solanki">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website"><meta property="og:site_name" content="BlueToPassword">
-<meta property="og:title" content="BlueToPassword — 100+ Free Online Tools"><meta property="og:description" content="Password, image, text, developer, converter and calculator tools. Free, private and fast.">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="BlueToPassword — 100+ Free Online Tools">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BlueToPassword","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Jigar Solanki"}}</script>
+
+<!-- Website Logo / Favicon -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<!-- Social Media -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BlueToPassword">
+<meta property="og:title" content="BlueToPassword — 100+ Free Online Tools">
+<meta property="og:description" content="Password, image, text, developer, converter and calculator tools. Free, private and fast.">
+<meta property="og:image" content="https://jigarsolanki2.github.io/BlueToPassword/header-logo.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BlueToPassword — 100+ Free Online Tools">
+<meta name="twitter:image" content="https://jigarsolanki2.github.io/BlueToPassword/header-logo.png">
+
+<!-- Google Search Console -->
 <meta name="google-site-verification" content="KWpA8rfi6zGPtJOf3msTBv-Cxr9IHqOdLiaPWxm0Uew">
-<!-- Google tag (gtag.js) -->
+
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0VS8EX0WKQ"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-0VS8EX0WKQ');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0VS8EX0WKQ');
 </script>
+
+<!-- Website Information -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"BlueToPassword",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "image":"https://jigarsolanki2.github.io/BlueToPassword/header-logo.png",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "author":{
+    "@type":"Person",
+    "name":"Jigar Solanki"
+  }
+}
+</script>
+
 <title>BlueToPassword — 100+ Free Online Tools | Created by Jigar Solanki</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+<!-- Sidebar -->
 <aside class="side" id="sidebar">
- <div class="brand"><div class="brandmark">B</div><div><div class="brandname">BlueTo<span>Password</span></div><small>ULTRA PRO MAX</small></div></div>
+
+ <div class="brand brand-premium">
+   <img
+     src="header-logo.png"
+     alt="BlueToPassword Premium Logo"
+     class="brand-image">
+ </div>
+
  <nav class="nav">
+
   <div class="navlabel">WORKSPACE</div>
-  <button data-page="home"><i>◈</i><span data-k="dashboard">Dashboard</span></button>
-  <button data-page="all"><i>▦</i><span data-k="all">All tools</span></button>
-  <button data-page="favorites"><i>☆</i><span data-k="favorites">Favorites</span></button>
-  <button data-page="recent"><i>◷</i><span data-k="recent">Recently used</span></button>
+
+  <button data-page="home">
+   <i>◈</i>
+   <span data-k="dashboard">Dashboard</span>
+  </button>
+
+  <button data-page="all">
+   <i>▦</i>
+   <span data-k="all">All tools</span>
+  </button>
+
+  <button data-page="favorites">
+   <i>☆</i>
+   <span data-k="favorites">Favorites</span>
+  </button>
+
+  <button data-page="recent">
+   <i>◷</i>
+   <span data-k="recent">Recently used</span>
+  </button>
+
   <div class="navlabel">COLLECTIONS</div>
+
   <button data-cat="Password"><i>♙</i>Password tools</button>
   <button data-cat="Text"><i>▤</i>Text studio</button>
   <button data-cat="Image"><i>▧</i>Image studio</button>
@@ -44,30 +116,108 @@
   <button data-cat="Converter"><i>⇄</i>Converters</button>
   <button data-cat="Calculator"><i>∑</i>Calculators</button>
   <button data-cat="Utility"><i>✧</i>Utilities</button>
+
   <div class="navlabel">PERSONAL</div>
-  <button data-page="notes"><i>▣</i><span data-k="notes">Notes</span></button>
-  <button data-page="privacy"><i>◉</i><span data-k="privacy">Privacy center</span></button>
-  <button data-page="backup"><i>⇧</i><span data-k="backup">Backup & restore</span></button>
-  <button data-page="about"><i>ⓘ</i><span data-k="about">About</span></button>
+
+  <button data-page="notes">
+   <i>▣</i>
+   <span data-k="notes">Notes</span>
+  </button>
+
+  <button data-page="privacy">
+   <i>◉</i>
+   <span data-k="privacy">Privacy center</span>
+  </button>
+
+  <button data-page="backup">
+   <i>⇧</i>
+   <span data-k="backup">Backup & restore</span>
+  </button>
+
+  <button data-page="about">
+   <i>ⓘ</i>
+   <span data-k="about">About</span>
+  </button>
+
  </nav>
 </aside>
+
+<!-- Main Website -->
 <main class="main">
+
  <header class="top">
+
   <button class="btn mobilemenu" id="menu" aria-label="Menu">☰</button>
-  <div class="searchwrap"><span class="searchicon">⌕</span><input id="search" aria-label="Search tools"></div>
+
+  <div class="searchwrap">
+   <span class="searchicon">⌕</span>
+   <input id="search" aria-label="Search tools">
+  </div>
+
   <div class="topright">
-   <select id="language" aria-label="Language"><option value="en">English</option><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+
+   <select id="language" aria-label="Language">
+    <option value="en">English</option>
+    <option value="gu">ગુજરાતી</option>
+    <option value="hi">हिन्दी</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="ar">العربية</option>
+    <option value="de">Deutsch</option>
+    <option value="pt">Português</option>
+    <option value="ru">Русский</option>
+    <option value="ja">日本語</option>
+    <option value="zh">中文</option>
+   </select>
+
    <button class="btn" id="theme" title="Toggle theme">◐</button>
+
   </div>
  </header>
+
+ <!-- Dynamic App Content -->
  <div id="view"></div>
- <footer class="footer">BlueToPassword · © 2026 · Created by <b>JIGAR SOLANKI</b><br>Your files are processed in your browser. Nothing is uploaded.</footer>
+
+ <!-- Footer -->
+ <footer class="footer">
+  BlueToPassword · © 2026 · Created by
+  <b>JIGAR SOLANKI</b>
+  <br>
+  Your files are processed in your browser. Nothing is uploaded.
+ </footer>
+
 </main>
+
 <div id="toast"></div>
+
+<!-- JavaScript Files -->
 <script src="i18n.js"></script>
 <script src="core.js"></script>
 <script src="tools1.js"></script>
 <script src="tools2.js"></script>
 <script src="app.js"></script>
+
+<!-- Premium Logo Styling -->
+<style>
+.brand-premium {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.brand-image {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 0 8px rgba(40,150,255,.20));
+}
+</style>
+
 </body>
 </html>
