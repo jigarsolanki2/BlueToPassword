@@ -2,6 +2,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#080b16">
+  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b16">
@@ -72,6 +75,15 @@ gtag('config', 'G-0VS8EX0WKQ');
 </head>
 
 <body>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+      .catch(error => console.log(error));
+  });
+}
+</script>
+  
 
 <!-- Sidebar -->
 <aside class="side" id="sidebar">
