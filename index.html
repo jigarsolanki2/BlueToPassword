@@ -89,12 +89,14 @@ if ("serviceWorker" in navigator) {
 <!-- Sidebar -->
 <aside class="side" id="sidebar">
 
- <div class="brand brand-premium">
-   <img
-     src="IMG-20261221-WA0001.jpg"
-     alt="BlueToPassword Premium"
-     class="brand-image">
- </div>
+<div class="brand brand-premium">
+  <img
+    src="IMG-20261221-WA0001.jpg"
+    alt="BlueToPassword Logo"
+    class="brand-image">
+
+  <span class="brand-name">BlueToPassword</span>
+</div>
 
  <nav class="nav">
 
@@ -215,20 +217,27 @@ if ("serviceWorker" in navigator) {
 .brand-premium {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 16px 12px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 14px 12px;
   width: 100%;
   box-sizing: border-box;
 }
 
 .brand-image {
-  display: block;
-  width: 100%;
-  max-width: 230px;
-  height: auto;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
-  border-radius: 10px;
-  filter: drop-shadow(0 0 8px rgba(40,150,255,.20));
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #edf4ff;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
 }
 </style>
 
