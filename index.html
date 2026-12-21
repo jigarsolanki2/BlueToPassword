@@ -213,7 +213,20 @@ if ("serviceWorker" in navigator) {
 <script src="app.js"></script>
 
 <!-- Premium Logo Styling -->
-<style>
+<style><style>
+.brand-premium .brand-image {
+  width: 38px !important;
+  height: 38px !important;
+  max-width: 38px !important;
+  max-height: 38px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+
+.brand-premium .brand-name {
+  font-size: 16px !important;
+}
+</style>
 .brand-premium {
   display: flex;
   align-items: center;
@@ -239,14 +252,7 @@ if ("serviceWorker" in navigator) {
   white-space: nowrap;
   letter-spacing: -0.5px;
 }
-</style>.brand-premium .brand-image {
-  width: 38px !important;
-  height: 38px !important;
-  max-width: 38px !important;
-  max-height: 38px !important;
-  object-fit: contain !important;
-  flex-shrink: 0 !important;
-}
+</style>
 
 .brand-premium .brand-name {
   font-size: 16px !important;
